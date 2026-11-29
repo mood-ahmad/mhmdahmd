@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horus</title>
+<meta name="description" content="Horus: take back your attention. Free Android app. Download the APK.">
+<meta property="og:title" content="Horus">
+<meta property="og:description" content="Take back your attention. Free Android app.">
+<meta property="og:image" content="og.png">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--gold:#BC8E56;--gold2:#CFA266;--accent:#8FB0DE;--panel:#0E1118;--panel2:#242D3F;--text:#EDEAE3;--muted:#A3A9B6}
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Sans",sans-serif;line-height:1.6}
+html[lang=ar] .en,html[lang=en] .ar{display:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;color:var(--gold2)}
+.brand img{width:34px;height:34px;border-radius:9px}
+.lang{background:transparent;color:var(--accent);border:1px solid var(--panel2);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.hero{text-align:center;padding:40px 0 56px}
+.hero img{width:150px;height:150px;border-radius:34px;box-shadow:0 0 0 1px #2a2218,0 20px 60px rgba(188,142,86,.18)}
+h1{font-size:clamp(2.4rem,8vw,4rem);margin:22px 0 6px;color:var(--gold2);letter-spacing:.06em}
+.tag{font-size:clamp(1.05rem,3vw,1.35rem);color:var(--text);max-width:560px;margin:0 auto}
+.sub{color:var(--muted);margin-top:8px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.btn{display:inline-block;padding:15px 30px;border-radius:16px;font-weight:700;text-decoration:none;font-size:1.05rem}
+.primary{background:var(--accent);color:#0E1626}
+.primary:hover{background:#a5c0e8}
+.ghost{border:1px solid var(--panel2);color:var(--accent)}
+.ghost:hover{background:var(--panel2)}
+.note{color:var(--muted);font-size:.9rem;margin-top:14px}
+h2{font-size:1.6rem;color:var(--gold2);margin:10px 0 22px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid #1a2030;border-radius:20px;padding:20px}
+.card h3{font-size:1.08rem;color:var(--accent);margin-bottom:6px}
+.card p{color:var(--muted);font-size:.96rem}
+section{padding:30px 0}
+ol{max-width:560px;margin:0 auto;padding-inline-start:24px;color:var(--text)}
+li{margin:8px 0}
+footer{border-top:1px solid #1a2030;margin-top:30px;padding:26px 0 40px;text-align:center;color:var(--muted);font-size:.95rem}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><img src="icon.png" alt=""><span>HORUS</span></div>
+<button class="lang" id="lang" type="button">العربية</button>
+</header>
+<main>
+<div class="hero">
+<img src="icon.png" alt="Horus">
+<h1>HORUS</h1>
+<p class="tag"><span class="en">Take back your attention. Track your time, block distractions and stay focused on Android.</span><span class="ar">استرجع انتباهك. تتبّع وقتك، احظر المشتتات، وخلّك مركزاً على أندرويد.</span></p>
+<div class="btns">
+<a class="btn primary" href="https://github.com/mood-ahmad/curbox-scrcpy-app/releases/download/debug-latest/horus-latest-debug.apk" download><span class="en">Download APK</span><span class="ar">حمّل الـ APK</span></a>
+<a class="btn ghost" href="https://github.com/mood-ahmad/curbox-scrcpy-app/releases/tag/debug-latest"><span class="en">All versions</span><span class="ar">كل الإصدارات</span></a>
+</div>
+<p class="note"><span class="en">Android app, always the latest build.</span><span class="ar">تطبيق أندرويد، دائماً آخر إصدار.</span></p>
+</div>
+<section>
+<h2><span class="en">What Horus does</span><span class="ar">ماذا يفعل هوروس</span></h2>
+<div class="grid"><article class="card"><h3><span class="en">Usage tracking</span><span class="ar">تتبع الاستخدام</span></h3><p><span class="en">See how long you use each app and website, with charts and a timeline per app.</span><span class="ar">اعرف كم من الوقت تستخدم كل تطبيق وموقع، مع رسوم بيانية وجدول زمني لكل تطبيق.</span></p></article><article class="card"><h3><span class="en">Focus mode</span><span class="ar">وضع التركيز</span></h3><p><span class="en">Mute chosen apps, or block everything except the ones you pick. Includes focus stats.</span><span class="ar">أوقف تطبيقات تختارها، أو احظر كل شيء ما عدا اللي تختاره. مع إحصائيات التركيز.</span></p></article><article class="card"><h3><span class="en">Blocking</span><span class="ar">الحظر</span></h3><p><span class="en">Block apps with limits and schedules, plus keywords and websites. Hide parts of an app's screen.</span><span class="ar">احظر التطبيقات بحدود وجداول زمنية، مع الكلمات والمواقع. وأخفِ أجزاء من شاشة التطبيق.</span></p></article><article class="card"><h3><span class="en">Short-form videos</span><span class="ar">الفيديوهات القصيرة</span></h3><p><span class="en">Block Reels and Shorts style feeds, and count how many you watch. Includes a Reels widget.</span><span class="ar">احظر الريلز والشورتس، وعدّ كم فيديو قصير تشاهد. مع ويدجت للريلز.</span></p></article><article class="card"><h3><span class="en">Unlock friction</span><span class="ar">عوائق الفتح</span></h3><p><span class="en">Make opening a blocked app a deliberate choice: scan a QR code or barcode, tap NFC, or solve a math challenge.</span><span class="ar">خلّي فتح التطبيق المحظور قراراً مقصوداً: امسح QR أو باركود، أو NFC، أو حل مسألة حساب.</span></p></article><article class="card"><h3><span class="en">Reducers</span><span class="ar">المخففات</span></h3><p><span class="en">Grayscale for the apps you choose, gentle on-screen prompts, and Auto Do Not Disturb on a schedule.</span><span class="ar">أبيض وأسود للتطبيقات التي تختارها، وتنبيهات هادئة على الشاشة، ووضع عدم الإزعاج تلقائياً حسب جدول.</span></p></article><article class="card"><h3><span class="en">Tamper protection</span><span class="ar">الحماية من التلاعب</span></h3><p><span class="en">Makes Horus harder to remove. Lift it with a password, after a set time, after a cooldown, or with a remote approval. Weaker settings wait before they apply.</span><span class="ar">تصعّب إزالة هوروس. تُفك بكلمة سر، أو بعد مدة، أو بعد فترة انتظار، أو بموافقة عن بعد. والإعدادات الأضعف تنتظر قبل أن تُطبَّق.</span></p></article><article class="card"><h3><span class="en">Service protection</span><span class="ar">حماية الخدمة</span></h3><p><span class="en">A watchdog can turn the blocking service back on if the system switches it off.</span><span class="ar">حارس يعيد تشغيل خدمة الحظر لو أوقفها النظام.</span></p></article><article class="card"><h3><span class="en">Direct ADB</span><span class="ar">Direct ADB</span></h3><p><span class="en">Pairs with Wireless Debugging on the phone itself, no computer needed, for permissions and repair.</span><span class="ar">يقترن مع Wireless Debugging في الهاتف نفسه بدون كمبيوتر، للصلاحيات والإصلاح.</span></p></article><article class="card"><h3><span class="en">And more</span><span class="ar">وأكثر</span></h3><p><span class="en">Screentime and Reels widgets, a log of your unlock reasons, account sync, and an API for other apps.</span><span class="ar">ويدجتس لوقت الشاشة والريلز، وسجل بأسباب الفتح، ومزامنة الحساب، وواجهة برمجية لتطبيقات أخرى.</span></p></article></div>
+</section>
+<section>
+<h2><span class="en">How to install</span><span class="ar">طريقة التثبيت</span></h2>
+<ol>
+<li><span class="en">Tap Download APK.</span><span class="ar">اضغط حمّل الـ APK.</span></li>
+<li><span class="en">If Android asks, allow installing from this source.</span><span class="ar">لو طلب أندرويد، اسمح بالتثبيت من هذا المصدر.</span></li>
+<li><span class="en">Open the file and install, then open Horus and follow the setup.</span><span class="ar">افتح الملف وثبّته، ثم افتح هوروس واتبع خطوات الإعداد.</span></li>
+</ol>
+</section>
+</main>
+<footer>
+<p><span class="en">Contact</span><span class="ar">تواصل</span>: <a href="mailto:mhmdahmdofficial@gmail.com">mhmdahmdofficial@gmail.com</a></p>
+</footer>
+</div>
+<script>
+(function(){
+var h=document.documentElement,b=document.getElementById('lang');
+function set(l){h.lang=l;h.dir=l==='ar'?'rtl':'ltr';b.textContent=l==='ar'?'English':'العربية';document.title=l==='ar'?'هوروس':'Horus';try{localStorage.setItem('lang',l)}catch(e){}}
+var s=null;try{s=localStorage.getItem('lang')}catch(e){}
+set(s||((navigator.language||'').slice(0,2)==='ar'?'ar':'en'));
+b.addEventListener('click',function(){set(h.lang==='ar'?'en':'ar')});
+})();
+</script>
+</body>
+</html>
