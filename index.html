@@ -139,17 +139,32 @@ sel.addEventListener('change',function(){set(sel.value)});
 set(pick());
 })();
 (function(){
+function cmp(a,b){for(var i=0;i<3;i++){if(a[i]!==b[i])return a[i]-b[i];}return 0;}
+function setLinks(u,v,h){
+document.querySelectorAll('a[href$="horus-latest-debug.apk"],a[data-apk]').forEach(function(a){a.href=u;a.setAttribute('data-apk','1');});
+var vp=document.getElementById('ver');if(vp)vp.textContent='v'+v.join('.')+(h?'  SHA-256: '+h:'');
+}
+var mirror=null,rel=null,n=0;
+function done(){
+n++;if(n<2)return;
+var m=mirror,r=rel;
+if(m&&(!r||cmp(m.v,r.v)>=0)){setLinks(m.url,m.v,m.h);}
+else if(r){setLinks(r.url,r.v,r.h);}
+}
 try{
-fetch('https://api.github.com/repos/mood-ahmad/curbox-scrcpy-app/releases/tags/debug-latest').then(function(r){return r.ok?r.json():null}).then(function(j){
+fetch('dl/version.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null}).then(function(j){
+if(j&&j.version)mirror={v:j.version.split('.').map(Number),h:j.sha256,url:'dl/horus.apk'};
+}).catch(function(){}).then(done);
+}catch(e){n++;}
+try{
+fetch('https://api.github.com/repos/mood-ahmad/curbox-scrcpy-app/releases/tags/debug-latest').then(function(x){return x.ok?x.json():null}).then(function(j){
 if(!j||!j.assets)return;
 var best=null,bv=[0,0,0];
 j.assets.forEach(function(a){var m=/^horus-(\d+)\.(\d+)\.(\d+)-[0-9a-f]{8}\.apk$/.exec(a.name);if(!m)return;var v=[+m[1],+m[2],+m[3]];
-if(v[0]>bv[0]||(v[0]===bv[0]&&(v[1]>bv[1]||(v[1]===bv[1]&&v[2]>bv[2])))){bv=v;best=a;}});
-if(!best||!best.browser_download_url)return;
-document.querySelectorAll('a[href$="horus-latest-debug.apk"]').forEach(function(a){a.href=best.browser_download_url;});
-var vp=document.getElementById('ver');if(vp)vp.textContent='v'+bv.join('.')+(best.digest?'  SHA-256: '+best.digest.replace('sha256:',''):'');
-}).catch(function(){});
-}catch(e){}
+if(cmp(v,bv)>0){bv=v;best=a;}});
+if(best&&best.browser_download_url)rel={v:bv,h:(best.digest||'').replace('sha256:',''),url:best.browser_download_url};
+}).catch(function(){}).then(done);
+}catch(e){n++;done();}
 })();
 </script>
 </body>
