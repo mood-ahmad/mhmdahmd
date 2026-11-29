@@ -93,7 +93,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;background:#050506}
 <h1>HORUS</h1>
 <p class="tag"><span data-k="tag">Take back your attention. Track your time, block distractions and stay focused on Android.</span></p>
 <div class="btns">
-<a class="btn primary" href="https://github.com/mood-ahmad/curbox-scrcpy-app/releases/download/debug-latest/horus-latest-debug.apk" download><span data-k="dl">Download APK</span></a>
+<a class="btn primary" href="https://github.com/mood-ahmad/curbox-scrcpy-app/releases/download/debug-latest/horus-latest-debug.apk"><span data-k="dl">Download APK</span></a>
 <a class="btn ghost" href="https://github.com/mood-ahmad/curbox-scrcpy-app/releases/tag/debug-latest"><span data-k="all">All versions</span></a>
 </div>
 <ul class="chips"><li>Android</li><li><span data-k="free">Completely free</span></li></ul>
@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--line);margin-top:20px;background:#050506}
 <div class="fin">
 <div class="fb"><img src="icon.png" alt=""><span>HORUS</span></div>
 <ul class="fl">
-<li><a href="https://github.com/mood-ahmad/curbox-scrcpy-app/releases/download/debug-latest/horus-latest-debug.apk" download><span data-k="dl">Download APK</span></a></li>
+<li><a href="https://github.com/mood-ahmad/curbox-scrcpy-app/releases/download/debug-latest/horus-latest-debug.apk"><span data-k="dl">Download APK</span></a></li>
 <li><a href="https://github.com/mood-ahmad/curbox-scrcpy-app/releases/tag/debug-latest"><span data-k="all">All versions</span></a></li>
 <li><span data-k="contact">Contact</span>: <a href="mailto:mhmdahmdofficial@gmail.com">mhmdahmdofficial@gmail.com</a></li>
 </ul>
@@ -136,6 +136,18 @@ function pick(){
 }
 sel.addEventListener('change',function(){set(sel.value)});
 set(pick());
+})();
+(function(){
+try{
+fetch('https://api.github.com/repos/mood-ahmad/curbox-scrcpy-app/releases/tags/debug-latest').then(function(r){return r.ok?r.json():null}).then(function(j){
+if(!j||!j.assets)return;
+var best=null,bv=[0,0,0];
+j.assets.forEach(function(a){var m=/^horus-(\d+)\.(\d+)\.(\d+)-[0-9a-f]{8}\.apk$/.exec(a.name);if(!m)return;var v=[+m[1],+m[2],+m[3]];
+if(v[0]>bv[0]||(v[0]===bv[0]&&(v[1]>bv[1]||(v[1]===bv[1]&&v[2]>bv[2])))){bv=v;best=a;}});
+if(!best||!best.browser_download_url)return;
+document.querySelectorAll('a[href$="horus-latest-debug.apk"]').forEach(function(a){a.href=best.browser_download_url;});
+}).catch(function(){});
+}catch(e){}
 })();
 </script>
 </body>
