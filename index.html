@@ -150,7 +150,6 @@ sel.addEventListener('change',function(){set(sel.value)});
 set(pick());
 })();
 (function(){
-function cmp(a,b){for(var i=0;i<3;i++){if(a[i]!==b[i])return a[i]-b[i];}return 0;}
 function setLinks(u,v,h){
 document.querySelectorAll('a[href$="horus-latest-debug.apk"],a[data-apk]').forEach(function(a){a.href=u;a.setAttribute('data-apk','1');});
 var vp=document.getElementById('ver');if(vp)vp.textContent='v'+v.join('.')+(h?'  SHA-256: '+h:'');
@@ -158,9 +157,10 @@ var vp=document.getElementById('ver');if(vp)vp.textContent='v'+v.join('.')+(h?' 
 var mirror=null,rel=null,n=0;
 function done(){
 n++;if(n<2)return;
-var m=mirror,r=rel;
-if(m&&(!r||cmp(m.v,r.v)>=0)){setLinks(m.url,m.v,m.h);}
-else if(r){setLinks(r.url,r.v,r.h);}
+// The file this site actually serves always wins. The GitHub release is only a fallback for
+// when dl/version.json is unavailable, so a stale release asset can never be linked instead.
+if(mirror){setLinks(mirror.url,mirror.v,mirror.h);return;}
+if(rel){setLinks(rel.url,rel.v,rel.h);}
 }
 try{
 fetch('dl/version.json',{cache:'no-cache'}).then(function(x){return x.ok?x.json():null}).then(function(j){
