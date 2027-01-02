@@ -556,3 +556,8 @@ body[data-theme="light"] .bar-bg, body[data-theme="light"] .glass-bar { backgrou
 .bar-bg { backdrop-filter: blur(20px) saturate(120%); -webkit-backdrop-filter: blur(20px) saturate(120%); }
 /* main must not create a stacking context that outranks the fixed bar. */
 main { z-index: auto; }
+/* Paint the bar on the fixed header itself, so no inner transform can expose
+   a strip of content above it. */
+.app-bar { background: #14171b; backdrop-filter: blur(20px) saturate(120%); -webkit-backdrop-filter: blur(20px) saturate(120%); }
+body[data-theme="light"] .app-bar { background: #ffffff; }
+.bar-bg { background: transparent !important; }
