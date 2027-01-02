@@ -93,7 +93,7 @@ const SETTINGS_POP = `
           <div>
             <h3 data-k="settings.accent">${txt("settings.accent")}</h3>
             <div class="swatches" id="swatches" role="group">
-              ${["blue", "violet", "mint", "amber", "pink"].map((k, i) => `<button type="button" class="pressable swatch" data-key="${k}" aria-pressed="${i === 0 ? "true" : "false"}" data-k-aria="accent.${k}" style="background:${{ blue: "#1d4ed8", violet: "#6d28d9", mint: "#0f766e", amber: "#b45309", pink: "#be185d" }[k]}"></button>`).join("\n              ")}
+              ${["blue", "mint", "amber"].map((k, i) => `<button type="button" class="pressable swatch" data-key="${k}" aria-pressed="${i === 0 ? "true" : "false"}" data-k-aria="accent.${k}" style="background:${{ blue: "#22a7d0", mint: "#2dd4bf", amber: "#d9a44e" }[k]}"></button>`).join("\n              ")}
             </div>
           </div>
         </div>
