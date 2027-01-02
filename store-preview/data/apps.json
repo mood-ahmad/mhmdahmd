@@ -33,6 +33,24 @@
    "content": "horus",
    "allVersions": "https://github.com/mood-ahmad/horus-app/releases/tag/debug-latest",
    "homepage": "app/horus/"
+  },
+  {
+   "slug": "myfiles",
+   "featured": false,
+   "status": "soon",
+   "name": {
+    "ar": "ملفاتي",
+    "en": "My Files"
+   },
+   "tagline": {
+    "ar": "مدير ملفات بسيط لأندرويد: تصفّح، نظّم، وشارك.",
+    "en": "A simple file manager for Android: browse, organise and share."
+   },
+   "category": "files",
+   "icon": "assets/apps/myfiles/icon.png",
+   "iconBg": "#475569",
+   "screenshots": [],
+   "changelog": []
   }
  ]
 }

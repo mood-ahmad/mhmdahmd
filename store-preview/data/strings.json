@@ -17,10 +17,10 @@
   "noresults.body": "غيّر كلمة البحث أو التصنيف.",
   "empty.title": "لا توجد تطبيقات بعد",
   "empty.body": "لم يُنشر أي تطبيق بعد.",
-  "count.zero": "لا توجد تطبيقات منشورة",
-  "count.one": "تطبيق واحد منشور",
-  "count.few": "{n} تطبيقات منشورة",
-  "count.many": "{n} تطبيقاً منشوراً",
+  "count.zero": "لا توجد تطبيقات",
+  "count.one": "تطبيق واحد",
+  "count.few": "{n} تطبيقات",
+  "count.many": "{n} تطبيقاً",
   "rest.one": "تطبيق واحد",
   "rest.few": "{n} تطبيقات",
   "rest.many": "{n} تطبيقاً",
@@ -50,10 +50,12 @@
   "app.new": "ما الجديد",
   "app.fromStore": "من متجر تطبيقاتي",
   "app.moreApps": "تطبيقات أخرى",
-  "count.two": "تطبيقان منشوران",
+  "count.two": "تطبيقان",
   "rest.two": "تطبيقان",
   "card.details": "التفاصيل",
-  "app.download": "تحميل التطبيق"
+  "app.download": "تحميل التطبيق",
+  "cat.files": "الملفات",
+  "card.soon": "قريباً"
  },
  "en": {
   "store.name": "My Apps",
@@ -73,10 +75,10 @@
   "noresults.body": "Try another search or category.",
   "empty.title": "No apps yet",
   "empty.body": "Nothing has been published yet.",
-  "count.zero": "No published apps",
-  "count.one": "One published app",
-  "count.few": "{n} published apps",
-  "count.many": "{n} published apps",
+  "count.zero": "No apps",
+  "count.one": "One app",
+  "count.few": "{n} apps",
+  "count.many": "{n} apps",
   "rest.one": "One app",
   "rest.few": "{n} apps",
   "rest.many": "{n} apps",
@@ -106,9 +108,11 @@
   "app.new": "What's new",
   "app.fromStore": "From My Apps",
   "app.moreApps": "More apps",
-  "count.two": "Two published apps",
+  "count.two": "Two apps",
   "rest.two": "Two apps",
   "card.details": "Details",
-  "app.download": "Download APK"
+  "app.download": "Download APK",
+  "cat.files": "Files",
+  "card.soon": "Coming soon"
  }
 }
