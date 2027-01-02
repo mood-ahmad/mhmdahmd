@@ -759,3 +759,83 @@ body[data-theme="light"] .feature-card:nth-child(even) { background: rgba(0,0,0,
   body[data-theme="light"] .feature-card:nth-child(even) { background: rgba(0,0,0,.018); }
   .stat-v { font-size: 21px; }
 }
+/* ==========================================================================
+   Structure to match the reel: the rail starts at the very top edge and the
+   header lives inside the content column, level with it. No full-width bar
+   spanning above both.
+   ========================================================================== */
+.content { min-width: 0; }
+@media (min-width: 900px){
+  .shell { align-items: start; }
+  .rail {
+    position: sticky; top: 0; height: 100dvh;
+    padding: 22px 16px 28px; border-inline-end: 1px solid var(--hairline);
+    display: flex; flex-direction: column;
+  }
+  .app-bar { position: sticky; top: 0; z-index: 80; border-bottom: 1px solid var(--hairline); }
+  .app-bar .bar-inner { max-width: none; padding-inline: 28px; }
+  #spacer { display: none; }
+  .site-foot { padding-inline: 28px; }
+  main { padding-inline: 0; }
+  .stat-row { margin: 0 28px 18px; border: 1px solid var(--hairline); border-radius: 6px; overflow: hidden; }
+  .rest-head { padding-inline: 28px; }
+  #grid { padding-inline: 28px; }
+  .primary-card { margin-inline: 28px; }
+}
+
+/* Radii: square panels, the reel's own measure. Pills stay fully round. */
+:root { --r-sm: 4px; --r-md: 4px; --r-lg: 6px; }
+.primary-card, .secondary-card, .settings-pop, .stat-row, .search-box,
+.glass-float, .state-card, .spec-row, .acc-body { border-radius: 4px; }
+.primary-card, .settings-pop, .stat-row { border-radius: 6px; }
+.btn-primary, .btn-big, .pill, .chip, .seg-track, .seg-indicator, .tag-soon,
+.meta-pill, .lang-btn, .seg-btn, .rail-item, .icon-btn, .copy-btn, .acc-head,
+.clear-btn, .foot-links a { border-radius: 999px; }
+.secondary-card { border-radius: 4px; }
+@media (max-width: 899px){
+  .primary-card, .secondary-card, .app-hero { border-radius: 0; }
+  .stat-row { border-radius: 0; }
+}
+
+/* Accent budget: about one percent of the surface. The primary action is an
+   outline with an accent edge, the active filter is a tint, not a slab. */
+body[data-theme="dark"] .btn-primary {
+  background: transparent; color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 58%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+}
+body[data-theme="dark"] .btn-primary:hover { background: color-mix(in srgb, var(--accent) 13%, transparent); }
+body[data-theme="light"] .btn-primary {
+  background: transparent; color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+}
+body[data-theme="light"] .btn-primary:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+body[data-theme="dark"] .chip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+}
+body[data-theme="light"] .chip[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+body[data-theme="dark"] .seg-indicator {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+}
+.seg-btn[aria-selected="true"] { color: var(--accent); }
+body[data-theme="dark"] .seg-btn[aria-selected="true"] { color: var(--accent); }
+
+/* Grain carries a little more of the depth now that the blur is quiet. */
+.primary-card::before, .app-hero::before { opacity: .22; }
+/* The sliding chip indicator is a tint with an accent edge, not a cyan slab. */
+body[data-theme="dark"] .chip-indicator {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
+}
+body[data-theme="light"] .chip-indicator {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+}
+body[data-theme="dark"] .chip[aria-pressed="true"] { background: transparent; border-color: transparent; }
+body[data-theme="light"] .chip[aria-pressed="true"] { background: transparent; border-color: transparent; }
