@@ -656,3 +656,82 @@ html[lang="en"] .rest-head h2, html[lang="en"] .section-head h2 { text-transform
   .section { padding-inline: 0; }
   .feature-card { grid-template-columns: 30px minmax(0,1fr); column-gap: 12px; }
 }
+/* ==========================================================================
+   Real glass. Backdrop blur with saturation and brightness, a translucent
+   fill, and a bright hairline inset edge that reads as a bevel. The bevel is
+   a border plus an inset shadow, never a gradient sweep. It sits only on
+   surfaces that genuinely float: the bar, the hero panel, the settings sheet.
+   Scrolling cards stay flat so no blur is composited per card.
+   ========================================================================== */
+@supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  body[data-theme="dark"] .glass-bar,
+  body[data-theme="dark"] .app-bar,
+  body[data-theme="dark"] .primary-card,
+  body[data-theme="dark"] .app-hero,
+  body[data-theme="dark"] .settings-pop {
+    -webkit-backdrop-filter: blur(26px) saturate(180%) brightness(1.08);
+    backdrop-filter: blur(26px) saturate(180%) brightness(1.08);
+  }
+  body[data-theme="dark"] .glass-bar,
+  body[data-theme="dark"] .app-bar {
+    background: rgba(21,24,29,.62);
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 -1px 0 rgba(255,255,255,.04);
+  }
+  body[data-theme="dark"] .primary-card,
+  body[data-theme="dark"] .app-hero {
+    background: rgba(27,31,37,.52);
+    border: 1px solid rgba(255,255,255,.11);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.05), 0 20px 48px rgba(0,0,0,.42);
+  }
+  body[data-theme="dark"] .settings-pop {
+    background: rgba(24,27,33,.74);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 24px 60px rgba(0,0,0,.5);
+  }
+  body[data-theme="light"] .glass-bar,
+  body[data-theme="light"] .app-bar {
+    -webkit-backdrop-filter: blur(26px) saturate(180%) brightness(1.04);
+    backdrop-filter: blur(26px) saturate(180%) brightness(1.04);
+    background: rgba(255,255,255,.72);
+    border-bottom: 1px solid rgba(0,0,0,.07);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  body[data-theme="light"] .primary-card,
+  body[data-theme="light"] .app-hero,
+  body[data-theme="light"] .settings-pop {
+    -webkit-backdrop-filter: blur(26px) saturate(180%) brightness(1.04);
+    backdrop-filter: blur(26px) saturate(180%) brightness(1.04);
+    background: rgba(255,255,255,.66);
+    border: 1px solid rgba(0,0,0,.07);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 18px 44px rgba(16,24,32,.10);
+  }
+}
+/* Something for the glass to refract: the same grain the page uses, sitting
+   under the translucent fill. Texture, not a gradient and not a photograph. */
+.primary-card, .app-hero { position: relative; isolation: isolate; }
+.primary-card::before, .app-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--grain); background-size: 140px 140px;
+  opacity: .16; mix-blend-mode: overlay; border-radius: inherit;
+}
+body[data-theme="light"] .primary-card::before,
+body[data-theme="light"] .app-hero::before { opacity: .08; mix-blend-mode: multiply; }
+@media (prefers-reduced-transparency: reduce) {
+  body[data-theme="dark"] .glass-bar, body[data-theme="dark"] .app-bar,
+  body[data-theme="dark"] .primary-card, body[data-theme="dark"] .app-hero,
+  body[data-theme="dark"] .settings-pop { background: #14171b; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body[data-theme="light"] .glass-bar, body[data-theme="light"] .app-bar,
+  body[data-theme="light"] .primary-card, body[data-theme="light"] .app-hero,
+  body[data-theme="light"] .settings-pop { background: #ffffff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .primary-card::before, .app-hero::before { display: none; }
+}
+/* Stat row is edge to edge on phones: hairlines separate cells, the cells carry
+   their own gutter. Numbers follow the script direction of the label. */
+@media (max-width: 899px){ .stat-row { padding-inline: 0; } }
+.stat-v { text-align: start; }
+.spec dd { text-align: start; }
+/* Numbers read in their own direction: "29.7 MB", never "MB 29.7", while the
+   cell keeps its script's alignment. */
+.stat-v, .spec dd { direction: ltr; unicode-bidi: isolate; text-align: left; }
+html[dir="rtl"] .stat-v, html[dir="rtl"] .spec dd { text-align: right; }
