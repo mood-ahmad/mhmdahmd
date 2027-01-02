@@ -55,7 +55,13 @@
   "card.details": "التفاصيل",
   "app.download": "تحميل التطبيق",
   "cat.files": "الملفات",
-  "card.soon": "قريباً"
+  "card.soon": "قريباً",
+  "stat.head": "أرقام المتجر",
+  "stat.listed": "تطبيقات في المتجر",
+  "stat.published": "منشور",
+  "stat.soon": "قريباً",
+  "stat.size": "الحجم الكلي",
+  "app.category": "التصنيف"
  },
  "en": {
   "store.name": "My Apps",
@@ -113,6 +119,12 @@
   "card.details": "Details",
   "app.download": "Download APK",
   "cat.files": "Files",
-  "card.soon": "Coming soon"
+  "card.soon": "Coming soon",
+  "stat.head": "Store numbers",
+  "stat.listed": "Apps listed",
+  "stat.published": "Published",
+  "stat.soon": "Coming soon",
+  "stat.size": "Total size",
+  "app.category": "Category"
  }
 }
