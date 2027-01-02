@@ -229,7 +229,7 @@ function storePage() {
       ${stats.map(([k, v]) => `<div><dt data-k="${k}">${txt(k)}</dt><dd class="num">${esc(v)}</dd></div>`).join("\n      ")}
     </dl>
   </aside>`;
-  const body = `<header class="app-bar" id="app-bar" data-collapsed="0">
+  const bar = `<header class="app-bar" id="app-bar" data-collapsed="0">
   <div class="bar-clip" aria-hidden="true"><div class="glass glass-bar bar-bg"></div></div>
   <div class="bar-hairline" aria-hidden="true"></div>
   <div class="bar-inner">
@@ -265,10 +265,12 @@ function storePage() {
       </div>
     </div>
   </div>
-</header>
-<div id="spacer" aria-hidden="true"></div>
-<div class="shell">
+</header>`;
+  const body = `<div class="shell">
   ${rail}
+  <div class="content">
+  ${bar}
+  <div id="spacer" aria-hidden="true"></div>
   <main id="main">
   ${statRow}
   ${heroApp ? card(heroApp, "", true) : ""}
@@ -291,6 +293,7 @@ function storePage() {
     </div>
   </footer>
   </main>
+  </div>
 </div>`;
   return page({ rel: "", titleKey: "store.title", descKey: "store.desc", body, ogImage: heroApp ? iconSrc(heroApp, "") : "" });
 }
