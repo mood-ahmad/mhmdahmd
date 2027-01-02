@@ -9,7 +9,9 @@
 
 .num{direction:ltr;unicode-bidi:isolate}
 
-section[aria-label="إحصاءات المتجر"] > .glass{padding-bottom:24px !important}
+section[aria-label="إحصاءات المتجر"] > .glass{padding-bottom:26px !important;overflow:visible !important;contain:none !important}
+section[aria-label="إحصاءات المتجر"] > .glass > .relative{z-index:auto}
+section[aria-label="إحصاءات المتجر"] [data-k^="stat.sub"]{padding-bottom:2px}
 section[aria-label="إحصاءات المتجر"] > .glass p:last-child{margin-top:4px !important;line-height:1.4 !important}
 
 /* photograph: raise the ridge behind the panels so the scene reads through the glass */
@@ -234,7 +236,9 @@ header.glass{border-radius:21px !important}
 
 .num{direction:ltr;unicode-bidi:isolate}
 
-section[aria-label="إحصاءات المتجر"] > .glass{padding-bottom:24px !important}
+section[aria-label="إحصاءات المتجر"] > .glass{padding-bottom:26px !important;overflow:visible !important;contain:none !important}
+section[aria-label="إحصاءات المتجر"] > .glass > .relative{z-index:auto}
+section[aria-label="إحصاءات المتجر"] [data-k^="stat.sub"]{padding-bottom:2px}
 section[aria-label="إحصاءات المتجر"] > .glass p:last-child{margin-top:4px !important;line-height:1.4 !important}
 
 /* photograph: raise the ridge behind the panels so the scene reads through the glass */
@@ -267,10 +271,10 @@ header.glass{border-radius:21px !important}
   backdrop-filter: blur(14px) saturate(180%) brightness(1.08) contrast(1.02) !important;
   -webkit-backdrop-filter: blur(14px) saturate(180%) brightness(1.08) contrast(1.02) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255,255,255,.55),
+    inset 0 1px 0 rgba(255,255,255,.42),
     inset 0 -1px 0 rgba(255,255,255,.14),
-    inset 1px 0 0 rgba(255,255,255,.22),
-    inset -1px 0 0 rgba(255,255,255,.22),
+    inset 1px 0 0 rgba(255,255,255,.09),
+    inset -1px 0 0 rgba(255,255,255,.09),
     inset 0 0 24px rgba(255,255,255,.10),
     inset 0 -16px 32px rgba(0,0,0,.22),
     0 10px 40px rgba(0,0,0,.35) !important;
@@ -278,7 +282,7 @@ header.glass{border-radius:21px !important}
 .glass::after,.glass-float::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:6;
   padding:1.5px;
-  background:linear-gradient(150deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,.32) 18%,rgba(255,255,255,.06) 46%,rgba(255,255,255,.12) 72%,rgba(255,255,255,.42) 100%);
+  background:linear-gradient(150deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.13) 14%,rgba(255,255,255,.03) 42%,rgba(255,255,255,.05) 70%,rgba(255,255,255,.11) 100%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
