@@ -259,6 +259,10 @@ aside.sidebar.glass{border-radius:21px !important}
 aside.sidebar .thin{border-radius:21px !important}
 header.glass{border-radius:21px !important}
 
+/* english: align from the left so punctuation and headings read correctly */
+html[dir="ltr"] .store-bg,html[dir="ltr"] .store-bg *{direction:ltr}
+html[dir="ltr"] .text-right{text-align:left}
+html[dir="ltr"] .text-left{text-align:left}
 /* ===== liquid glass (final layer) ===== */
 .glass,.glass-float{
   position:relative;
