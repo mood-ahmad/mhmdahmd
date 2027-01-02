@@ -150,6 +150,11 @@ function card(a, rel, hero) {
   const attrs = `data-card="${a.slug}" data-cat="${a.category}" data-featured="${a.featured ? 1 : 0}" data-sort="${sortKey(a.version || "0")}"${soon ? " data-soon=\"1\"" : ""} data-search-ar="${esc(searchAr)}" data-search-en="${esc(searchEn)}"${hero ? " data-hero" : ""}`;
   const dl = `<a class="pressable btn-primary ${hero ? "btn-big" : "dl-sm"} card-actions" href="${apkHref(a, rel)}" download>${hero ? ICON_DL : ""}<span data-k="card.download">${txt("card.download")}</span></a>`;
   if (hero) {
+    const specs = [
+      ["app.version", a.version],
+      ["app.size", a.sizeBytes ? mb(a.sizeBytes) : ""],
+      ["app.category", DICT.ar["cat." + a.category]],
+    ].filter((s) => s[1]);
     return `<article class="glass primary-card" ${attrs}>
       <div class="card-body">
         <div class="primary-head">
@@ -163,6 +168,11 @@ function card(a, rel, hero) {
           </div>
         </div>
         <p class="primary-desc" data-k="app.${a.slug}.tag">${txt(`app.${a.slug}.tag`)}</p>
+        <dl class="spec-row">
+          <div class="spec"><dt data-k="app.version">${txt("app.version")}</dt><dd class="num">${esc(a.version)}</dd></div>
+          <div class="spec"><dt data-k="app.size">${txt("app.size")}</dt><dd class="num">${esc(mb(a.sizeBytes))}</dd></div>
+          <div class="spec"><dt data-k="app.category">${txt("app.category")}</dt><dd data-k="cat.${a.category}">${txt("cat." + a.category)}</dd></div>
+        </dl>
         <div class="primary-actions">${dl}<a class="pressable thin pill hero-secondary card-actions" href="${href}"><span data-k="card.details">${txt("card.details")}</span></a></div>
       </div>
     </article>`;
@@ -197,6 +207,28 @@ function storePage() {
   const heroApp = APPS.find((a) => a.featured) || APPS[0];
   const rest = LISTED.filter((a) => a !== heroApp);
   const cats = ["all"].concat([...new Set(LISTED.map((a) => a.category))]);
+  /* every number below is counted from the data, none is invented */
+  const soonCount = LISTED.filter((a) => a.status === "soon").length;
+  const totalBytes = APPS.reduce((n, a) => n + (a.sizeBytes || 0), 0);
+  const stats = [
+    ["stat.listed", String(LISTED.length)],
+    ["stat.published", String(APPS.length)],
+    soonCount ? ["stat.soon", String(soonCount)] : null,
+    totalBytes ? ["stat.size", mb(totalBytes)] : null,
+  ].filter(Boolean);
+  const statRow = `<section class="stat-row" aria-label="${txt("stat.head")}">
+    ${stats.map(([k, v]) => `<div class="stat-cell"><span class="stat-k" data-k="${k}">${txt(k)}</span><span class="stat-v num">${esc(v)}</span></div>`).join("\n    ")}
+  </section>`;
+  const rail = `<aside class="rail" aria-label="${txt("store.name")}">
+    <p class="rail-name" data-k="store.name">${txt("store.name")}</p>
+    <nav class="rail-nav">
+      ${LISTED.map((a) => `<a href="${a.status === "published" ? "app/" + a.slug + "/" : "#grid"}" class="rail-item"><span class="rail-dot" data-status="${a.status}" aria-hidden="true"></span><span data-k="app.${a.slug}.name">${txt(`app.${a.slug}.name`)}</span></a>`).join("\n      ")}
+      <a href="mailto:${SITE.email}" class="rail-item" data-k="footer.contact">${txt("footer.contact")}</a>
+    </nav>
+    <dl class="rail-stats">
+      ${stats.map(([k, v]) => `<div><dt data-k="${k}">${txt(k)}</dt><dd class="num">${esc(v)}</dd></div>`).join("\n      ")}
+    </dl>
+  </aside>`;
   const body = `<header class="app-bar" id="app-bar" data-collapsed="0">
   <div class="bar-clip" aria-hidden="true"><div class="glass glass-bar bar-bg"></div></div>
   <div class="bar-hairline" aria-hidden="true"></div>
@@ -235,7 +267,10 @@ function storePage() {
   </div>
 </header>
 <div id="spacer" aria-hidden="true"></div>
-<main id="main">
+<div class="shell">
+  ${rail}
+  <main id="main">
+  ${statRow}
   ${heroApp ? card(heroApp, "", true) : ""}
   <div class="rest-head" id="rest-head">
     <h2 data-k="rest.head">${txt("rest.head")}</h2>
@@ -255,7 +290,8 @@ function storePage() {
       <a href="mailto:${SITE.email}" data-k="footer.contact">${txt("footer.contact")}</a>
     </div>
   </footer>
-</main>`;
+  </main>
+</div>`;
   return page({ rel: "", titleKey: "store.title", descKey: "store.desc", body, ogImage: heroApp ? iconSrc(heroApp, "") : "" });
 }
 
