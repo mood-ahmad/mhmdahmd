@@ -530,3 +530,17 @@ body[data-theme="light"] .site-foot .foot-links a:hover { background: rgba(0,0,0
 /* Kill the remaining decorative gradient sweeps from the first pass. */
 .glass::before, .glass::after, .glass-float::before, .glass-float::after,
 .glass-bar::before, .glass-bar::after { background: none !important; }
+
+/* App page: the ten features become dense rows on hairlines instead of ten
+   floating cards. Same content, one container, no nested surfaces. */
+#features .grid { display: block; }
+.feature-card {
+  border: 0; background: none; border-radius: 0; padding: 16px 0;
+  border-bottom: 1px solid var(--hairline);
+  display: grid; grid-template-columns: 34px 1fr; column-gap: 12px; align-items: baseline;
+}
+.feature-card:last-child { border-bottom: 0; }
+.feature-card .feature-num { font-size: 11px; letter-spacing: .06em; color: var(--dim); }
+.feature-card h3 { margin-top: 0; font-size: 15px; font-weight: 650; }
+.feature-card p { margin-top: 4px; grid-column: 2; font-size: 14px; line-height: 1.6; color: var(--dim); }
+body[data-theme="dark"] .feature-card { background: none; border-bottom-color: var(--hairline); }
