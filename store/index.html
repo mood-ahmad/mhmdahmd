@@ -14,6 +14,10 @@
 [data-lang-row][data-compact="1"]{justify-content:center !important;padding:0 0 10px !important;gap:0 !important}
 [data-lang-row][data-compact="1"] [data-lang-label]{display:none !important}
 [data-lang-row][data-compact="1"] #lang-btn{width:44px !important;min-width:0 !important;padding:0 !important}
+@media (max-width:480px){
+  article .flex.items-center{gap:8px !important}
+  article [data-dtl-btn]{padding:7px 11px !important;font-size:12px !important}
+}
 </style>
 </head>
   <body>
@@ -449,7 +453,9 @@ new MutationObserver(()=>{t||=requestAnimationFrame(scan)}).observe(document.bod
   function isSkippable(el){
     if (!el) return true;
     var tag = el.tagName;
-    return tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT";
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") return true;
+    if (el.closest && el.closest("[data-fit]")) return true;
+    return false;
   }
   function doText(n){
     var v = n.nodeValue;
@@ -704,6 +710,34 @@ new MutationObserver(()=>{t||=requestAnimationFrame(scan)}).observe(document.bod
       if (want && (tile.textContent || "").trim() !== want) tile.textContent = want;
     }
   }
+  function fitMeta(){
+    var narrow = window.innerWidth < 500;
+    var cards = document.querySelectorAll("article");
+    for (var i = 0; i < cards.length; i++) {
+      var els = cards[i].querySelectorAll("p, span, div");
+      for (var j = 0; j < els.length; j++) {
+        var e = els[j];
+        if (e.children.length) continue;
+        var txt = (e.textContent || "").trim();
+        if (!e.getAttribute("data-meta-full") && txt.indexOf("\u00b7") < 0) continue;
+        if (!e.getAttribute("data-meta-full")) e.setAttribute("data-meta-full", txt);
+        var full = e.getAttribute("data-meta-full");
+        var bits = full.split("\u00b7");
+        if (bits.length < 2) continue;
+        var tail = bits[bits.length - 1].trim();
+        var ver = (tail.match(/[0-9][0-9.]*\s*$/) || [""])[0].trim();
+        if (!ver) continue;
+        var want = (LANG === "en" ? "Version " : "\u0627\u0644\u0625\u0635\u062f\u0627\u0631 ") + ver;
+        var needShort = narrow && e.scrollWidth > e.clientWidth + 1;
+        if (needShort) {
+          if (e.getAttribute("data-fit") !== "1") e.setAttribute("data-fit", "1");
+          if ((e.textContent || "").trim() !== want) e.textContent = want;
+        } else {
+          if (e.getAttribute("data-fit") === "1") { e.removeAttribute("data-fit"); e.textContent = full; }
+        }
+      }
+    }
+  }
   function syncLangRow(){
     var row = document.querySelector('[data-lang-row]');
     if (!row) return;
@@ -715,6 +749,7 @@ new MutationObserver(()=>{t||=requestAnimationFrame(scan)}).observe(document.bod
     scheduled = false;
     ensureLangBtn();
     syncLangRow();
+    fitMeta();
     ensureDetailButtons();
     applyIcons();
     tileLetters();
