@@ -933,3 +933,67 @@ body { align-items: stretch; }
   .primary-card .card-body { max-width: none; }
   .primary-card .primary-desc, .primary-card .app-desc { max-width: 62ch; }
 }
+/* ==========================================================================
+   FINAL SURFACE, per his answer: the reel is the only reference. Flat dark
+   field, nothing behind the UI, one continuous surface, square 4px panels,
+   pills round. Glass is a translucent tint plus a bright hairline; a light
+   backdrop blur stays only on the header, where content scrolls under it.
+   ========================================================================== */
+.ground { display: none !important; }
+body { background: #0b0d10; }
+body[data-theme="light"] { background: #f3f3f3; }
+:root { --r-sm: 4px; --r-md: 4px; --r-lg: 6px; }
+.primary-card, .secondary-card, .app-hero, .stat-row, .settings-pop, .search-box,
+.glass-float, .state-card, .spec-row, .acc-body, .rail { border-radius: 4px !important; }
+.stat-row, .primary-card, .settings-pop { border-radius: 6px !important; }
+.btn-primary, .btn-big, .pill, .chip, .seg-track, .seg-indicator, .tag-soon,
+.meta-pill, .lang-btn, .seg-btn, .icon-btn, .copy-btn, .clear-btn, .foot-links a,
+.rail-item { border-radius: 999px !important; }
+
+body[data-theme="dark"] .primary-card,
+body[data-theme="dark"] .secondary-card,
+body[data-theme="dark"] .stat-row,
+body[data-theme="dark"] .rail,
+body[data-theme="dark"] .settings-pop {
+  background: rgba(24,28,34,.72);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13);
+}
+body[data-theme="light"] .primary-card,
+body[data-theme="light"] .secondary-card,
+body[data-theme="light"] .stat-row,
+body[data-theme="light"] .rail,
+body[data-theme="light"] .settings-pop {
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,.09);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+}
+body[data-theme="dark"] .rail { background: #1b2129; }
+body[data-theme="light"] .rail { background: #f7f8f9; }
+body[data-theme="dark"] .stat-cell, body[data-theme="light"] .stat-cell { background: transparent; }
+
+/* Rail flush to the top edge, header inside the content column. */
+@media (min-width: 900px){
+  .rail {
+    margin: 0; height: 100dvh; top: 0; border-radius: 0 !important;
+    border: 0; border-inline-end: 1px solid rgba(255,255,255,.10);
+    padding: 22px 16px 26px; overflow: auto;
+  }
+  .app-bar {
+    background: rgba(11,13,16,.72) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(120%) !important;
+    backdrop-filter: blur(14px) saturate(120%) !important;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  body[data-theme="light"] .app-bar { background: rgba(243,243,243,.8) !important; }
+  .app-bar .bar-bg, .app-bar .bar-hairline { display: none; }
+  .stat-row { margin: 0 28px 18px; }
+  .primary-card { margin-inline: 28px; }
+  .rest-head, #grid, .site-foot { padding-inline: 28px; }
+}
+@media (max-width: 899px){
+  .primary-card, .secondary-card, .app-hero { border-radius: 0 !important; margin-inline: 0; border-inline: 0; }
+  .stat-row { border-radius: 0 !important; margin: 0; }
+}
+@media (min-width: 900px){ .primary-card .primary-actions { justify-content: flex-start; } }
