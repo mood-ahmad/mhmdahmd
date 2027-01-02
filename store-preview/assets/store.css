@@ -561,3 +561,177 @@ main { z-index: auto; }
 .app-bar { background: #14171b; backdrop-filter: blur(20px) saturate(120%); -webkit-backdrop-filter: blur(20px) saturate(120%); }
 body[data-theme="light"] .app-bar { background: #ffffff; }
 .bar-bg { background: transparent !important; }
+
+/* ==========================================================================
+   Application shell. Mobile is edge to edge with hairlines doing the
+   separating; desktop is a persistent rail plus a content column. Radii drop
+   to 12-16, padding tightens, type gets smaller and denser.
+   ========================================================================== */
+:root { --r-sm: 10px; --r-md: 12px; --r-lg: 16px; }
+.shell { display: block; }
+.rail { display: none; }
+
+/* --- edge to edge on phones --- */
+@media (max-width: 899px) {
+  main { max-width: none; margin: 0; padding: 0 0 48px; }
+  .primary-card { border-radius: 0; border-inline: 0; margin: 0; }
+  .primary-card .card-body { padding: 16px 16px 18px; }
+  .secondary-card { border-radius: 0; border-inline: 0; border-top: 0; border-bottom: 1px solid var(--hairline); padding: 12px 16px; margin: 0; }
+  .rest-head, .stat-row { padding-inline: 16px; }
+  .site-foot { border-radius: 0; border-inline: 0; padding-inline: 16px; }
+}
+
+/* --- the stat row: four small true numbers --- */
+.stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--hairline); border-bottom: 1px solid var(--hairline); }
+.stat-cell { background: var(--bg); padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
+body[data-theme="light"] .stat-cell { background: #f3f3f3; }
+.stat-k { font-size: 11px; font-weight: 600; color: var(--dim); }
+html[lang="en"] .stat-k { text-transform: uppercase; letter-spacing: .07em; }
+.stat-v { font-size: 20px; font-weight: 650; letter-spacing: -.01em; }
+
+/* --- spec row inside the hero --- */
+.spec-row { display: flex; flex-wrap: wrap; gap: 0; margin: 14px 0 4px; border-top: 1px solid var(--hairline); }
+.spec { flex: 1 1 0; min-width: 84px; padding: 10px 0 0; }
+.spec + .spec { border-inline-start: 1px solid var(--hairline); padding-inline-start: 12px; }
+.spec dt { font-size: 10px; font-weight: 600; color: var(--dim); }
+html[lang="en"] .spec dt { text-transform: uppercase; letter-spacing: .08em; }
+.spec dd { margin: 2px 0 0; font-size: 14px; font-weight: 600; }
+
+/* --- denser type across the shell --- */
+.bar-name { font-size: 15px; }
+h1, .bar-large-inner h1 { font-size: 22px; letter-spacing: -.02em; }
+.primary-name { font-size: 20px; }
+.secondary-name { font-size: 15px; }
+.rest-head h2, .section-head h2 { font-size: 13px; font-weight: 650; color: var(--dim); }
+html[lang="en"] .rest-head h2, html[lang="en"] .section-head h2 { text-transform: uppercase; letter-spacing: .07em; }
+.app-desc, .primary-desc { font-size: 13.5px; line-height: 1.55; }
+
+/* --- desktop: rail + content --- */
+@media (min-width: 900px) {
+  .shell { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 0; max-width: 1180px; margin: 0 auto; align-items: start; }
+  .rail {
+    display: block; position: sticky; top: calc(var(--header-height, 0px) + var(--bar-h, 49px));
+    padding: 20px 16px 32px; border-inline-end: 1px solid var(--hairline); min-height: calc(100dvh - 80px);
+  }
+  .rail-name { font-size: 13px; font-weight: 650; color: var(--dim); }
+  html[lang="en"] .rail-name { text-transform: uppercase; letter-spacing: .08em; }
+  .rail-nav { display: flex; flex-direction: column; margin-top: 12px; }
+  .rail-item { display: flex; align-items: center; gap: 8px; padding: 9px 8px; border-radius: var(--r-sm); font-size: 14px; color: var(--text); }
+  .rail-item:hover { background: rgba(255,255,255,.06); }
+  body[data-theme="light"] .rail-item:hover { background: rgba(0,0,0,.05); }
+  .rail-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .rail-dot[data-status="soon"] { background: transparent; border: 1px dashed var(--mint); }
+  .rail-stats { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--hairline); display: grid; gap: 10px; }
+  .rail-stats dt { font-size: 10px; color: var(--dim); }
+  html[lang="en"] .rail-stats dt { text-transform: uppercase; letter-spacing: .07em; }
+  .rail-stats dd { margin: 1px 0 0; font-size: 15px; font-weight: 650; }
+  main { max-width: none; margin: 0; padding: 16px 20px 56px; }
+  .stat-row { grid-template-columns: repeat(4, 1fr); border: 1px solid var(--hairline); border-radius: var(--r-md); overflow: hidden; margin-bottom: 16px; }
+  .primary-card { border-radius: var(--r-lg); }
+  .secondary-card { border-radius: var(--r-md); }
+  .site-foot { border-radius: var(--r-md); }
+}
+.spec dd, .stat-v { unicode-bidi: isolate; }
+.secondary-card { border-radius: var(--r-md); }
+@media (max-width: 899px) { .secondary-card { border-radius: 0; } }
+/* --- desktop density pass: tighter hero, denser rail rows --- */
+@media (min-width: 900px){
+  .primary-card { padding: 24px 26px; border-radius: var(--r-lg); }
+  .primary-actions { margin-top: 20px; }
+  .primary-card .spec-row { margin-top: 16px; }
+  .rail .rail-app { padding: 7px 0; }
+  .rail .rail-stats { gap: 10px; }
+  .app-bar { padding-block: 10px; }
+}
+/* --- mobile gutters: surfaces stay edge to edge, their content keeps a gutter --- */
+@media (max-width: 899px){
+  .section { padding-inline: 18px; margin-top: 30px; }
+  .section-head { padding: 0; }
+  .sec-nav { padding-inline: 18px; margin-top: 24px; }
+  .app-hero { padding: 22px 18px; margin-top: 0; border-radius: 0; border-inline: 0; }
+  .feature-card { grid-template-columns: 26px minmax(0,1fr); column-gap: 10px; padding: 14px 0; }
+  .app-actions { padding-inline: 0; }
+}
+@media (min-width: 900px){
+  .section { padding-inline: 0; }
+  .feature-card { grid-template-columns: 30px minmax(0,1fr); column-gap: 12px; }
+}
+/* ==========================================================================
+   Real glass. Backdrop blur with saturation and brightness, a translucent
+   fill, and a bright hairline inset edge that reads as a bevel. The bevel is
+   a border plus an inset shadow, never a gradient sweep. It sits only on
+   surfaces that genuinely float: the bar, the hero panel, the settings sheet.
+   Scrolling cards stay flat so no blur is composited per card.
+   ========================================================================== */
+@supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  body[data-theme="dark"] .glass-bar,
+  body[data-theme="dark"] .app-bar,
+  body[data-theme="dark"] .primary-card,
+  body[data-theme="dark"] .app-hero,
+  body[data-theme="dark"] .settings-pop {
+    -webkit-backdrop-filter: blur(26px) saturate(180%) brightness(1.08);
+    backdrop-filter: blur(26px) saturate(180%) brightness(1.08);
+  }
+  body[data-theme="dark"] .glass-bar,
+  body[data-theme="dark"] .app-bar {
+    background: rgba(21,24,29,.62);
+    border-bottom: 1px solid rgba(255,255,255,.09);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 -1px 0 rgba(255,255,255,.04);
+  }
+  body[data-theme="dark"] .primary-card,
+  body[data-theme="dark"] .app-hero {
+    background: rgba(27,31,37,.52);
+    border: 1px solid rgba(255,255,255,.11);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 0 1px rgba(255,255,255,.05), 0 20px 48px rgba(0,0,0,.42);
+  }
+  body[data-theme="dark"] .settings-pop {
+    background: rgba(24,27,33,.74);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 24px 60px rgba(0,0,0,.5);
+  }
+  body[data-theme="light"] .glass-bar,
+  body[data-theme="light"] .app-bar {
+    -webkit-backdrop-filter: blur(26px) saturate(180%) brightness(1.04);
+    backdrop-filter: blur(26px) saturate(180%) brightness(1.04);
+    background: rgba(255,255,255,.72);
+    border-bottom: 1px solid rgba(0,0,0,.07);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
+  }
+  body[data-theme="light"] .primary-card,
+  body[data-theme="light"] .app-hero,
+  body[data-theme="light"] .settings-pop {
+    -webkit-backdrop-filter: blur(26px) saturate(180%) brightness(1.04);
+    backdrop-filter: blur(26px) saturate(180%) brightness(1.04);
+    background: rgba(255,255,255,.66);
+    border: 1px solid rgba(0,0,0,.07);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 18px 44px rgba(16,24,32,.10);
+  }
+}
+/* Something for the glass to refract: the same grain the page uses, sitting
+   under the translucent fill. Texture, not a gradient and not a photograph. */
+.primary-card, .app-hero { position: relative; isolation: isolate; }
+.primary-card::before, .app-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--grain); background-size: 140px 140px;
+  opacity: .16; mix-blend-mode: overlay; border-radius: inherit;
+}
+body[data-theme="light"] .primary-card::before,
+body[data-theme="light"] .app-hero::before { opacity: .08; mix-blend-mode: multiply; }
+@media (prefers-reduced-transparency: reduce) {
+  body[data-theme="dark"] .glass-bar, body[data-theme="dark"] .app-bar,
+  body[data-theme="dark"] .primary-card, body[data-theme="dark"] .app-hero,
+  body[data-theme="dark"] .settings-pop { background: #14171b; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body[data-theme="light"] .glass-bar, body[data-theme="light"] .app-bar,
+  body[data-theme="light"] .primary-card, body[data-theme="light"] .app-hero,
+  body[data-theme="light"] .settings-pop { background: #ffffff; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .primary-card::before, .app-hero::before { display: none; }
+}
+/* Stat row is edge to edge on phones: hairlines separate cells, the cells carry
+   their own gutter. Numbers follow the script direction of the label. */
+@media (max-width: 899px){ .stat-row { padding-inline: 0; } }
+.stat-v { text-align: start; }
+.spec dd { text-align: start; }
+/* Numbers read in their own direction: "29.7 MB", never "MB 29.7", while the
+   cell keeps its script's alignment. */
+.stat-v, .spec dd { direction: ltr; unicode-bidi: isolate; text-align: left; }
+html[dir="rtl"] .stat-v, html[dir="rtl"] .spec dd { text-align: right; }
