@@ -59,6 +59,7 @@
     var pal = prefs.theme === "dark" ? ACCENTS_DARK : ACCENTS;
     document.body.style.setProperty("--accent", pal[prefs.accent] || pal.blue);
     setSeg("seg-theme", prefs.theme);
+    var rth = q("#rail-theme"); if (rth) rth.setAttribute("aria-checked", prefs.theme === "dark" ? "true" : "false");
     setSeg("seg-density", prefs.density);
     qa(".swatch").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.key === prefs.accent ? "true" : "false"); });
   }
@@ -89,7 +90,8 @@
     ind.style.opacity = "1";
   }
   function remeasure() {
-    setSeg("seg-theme", prefs.theme); setSeg("seg-density", prefs.density);
+    setSeg("seg-theme", prefs.theme);
+    var rth = q("#rail-theme"); if (rth) rth.setAttribute("aria-checked", prefs.theme === "dark" ? "true" : "false"); setSeg("seg-density", prefs.density);
     if (document.getElementById("seg-sort")) setSeg("seg-sort", sort);
     measureChip();
   }
@@ -221,7 +223,7 @@
 
   function initStore() {
     var bar = q("#app-bar");
-    if (bar) {
+    if (bar && !bar.hasAttribute("data-static")) {
       var raf = 0, lastC = -1;
       function applyFold() {
         raf = 0;
@@ -237,14 +239,19 @@
       applyFold();
     }
     var input = q("#search"), clear = q("#clear-search");
-    if (input) input.addEventListener("input", function () {
-      search = input.value;
-      if (clear) clear.hidden = !search;
+    var input2 = q("#search-m"), clear2 = q("#clear-search-m");
+    function onSearch(v) {
+      search = v;
+      if (input) input.value = v;
+      if (input2) input2.value = v;
+      if (clear) clear.hidden = !v;
+      if (clear2) clear2.hidden = !v;
       refresh();
-    });
-    if (clear) clear.addEventListener("click", function () {
-      search = ""; input.value = ""; clear.hidden = true; refresh(); input.focus();
-    });
+    }
+    if (input) input.addEventListener("input", function () { onSearch(input.value); });
+    if (input2) input2.addEventListener("input", function () { onSearch(input2.value); });
+    if (clear) clear.addEventListener("click", function () { onSearch(""); if (input) input.focus(); });
+    if (clear2) clear2.addEventListener("click", function () { onSearch(""); if (input2) input2.focus(); });
     var chips = q("#chips");
     if (chips) chips.addEventListener("click", function (e) {
       var b = e.target.closest(".chip"); if (!b) return;
@@ -286,6 +293,15 @@
     var gear = q("#gear"), bd = q("#settings-backdrop");
     if (gear) gear.addEventListener("click", function () { settingsOpen ? closeSettings() : openSettings(); });
     if (bd) bd.addEventListener("click", closeSettings);
+    var railToggle = q("#rail-toggle"), railReopen = q("#rail-reopen");
+    function setRail(open) {
+      document.body.classList.toggle("rail-closed", !open);
+      if (railToggle) railToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    if (railToggle) railToggle.addEventListener("click", function () { setRail(false); });
+    if (railReopen) railReopen.addEventListener("click", function () { setRail(true); });
+    var railTheme = q("#rail-theme");
+    if (railTheme) railTheme.addEventListener("click", function () { setTheme(prefs.theme === "dark" ? "light" : "dark", railTheme); });
     var segTheme = q("#seg-theme");
     if (segTheme) segTheme.addEventListener("click", function (e) {
       var b = e.target.closest(".seg-btn"); if (!b) return;
@@ -301,6 +317,7 @@
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && settingsOpen) closeSettings();
+      if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) { var si = q("#search"); if (si) { e.preventDefault(); si.focus(); } }
     });
     var rt = null;
     window.addEventListener("resize", function () {
