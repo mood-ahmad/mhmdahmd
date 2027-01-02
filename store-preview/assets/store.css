@@ -205,6 +205,10 @@ main { position: relative; z-index: 10; max-width: 768px; margin: 0 auto; paddin
 .secondary-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .secondary-meta { margin-top: 2px; font-size: 14px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tag-draft-sm { font-size: 12px; font-weight: 600; color: var(--secondary); }
+.tag-soon { font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px dashed color-mix(in srgb, var(--accent) 45%, transparent); }
+.secondary-card[data-soon] { cursor: default; }
+.secondary-card[data-soon]:hover { background: var(--surface); }
+.secondary-card[data-soon]:hover .app-icon { transform: none; }
 .dl-sm { border-radius: 999px; padding: 6px 16px; font-size: 14px; font-weight: 700; flex-shrink: 0; display: inline-flex; align-items: center; min-height: 36px; }
 .soon-sm { border-radius: 999px; padding: 6px 16px; font-size: 14px; font-weight: 600; color: var(--dim); background: var(--surface2); flex-shrink: 0; display: inline-flex; align-items: center; min-height: 36px; }
 .app-desc {
@@ -415,3 +419,114 @@ html[dir="rtl"] .dir-icon { transform: scaleX(-1); }
 body { min-height: 100dvh; display: flex; flex-direction: column; }
 #main { flex: 1 0 auto; display: flex; flex-direction: column; }
 .site-foot { margin-top: auto; }
+
+/* ==========================================================================
+   Fluent-inspired surface system. Dark is the default and the signature.
+   Rules: no gradients anywhere. A surface is a flat tint, a hairline border
+   and a noise layer. Depth comes from layering, never from lighting.
+   Mica (page) is one flat tone with grain; Acrylic (bar, popovers) is a flat
+   tint over a blur; cards are flat tints with hairlines.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+  --bg: #0b0d10;
+  --surface: #14171b; --surface2: #1b1f24;
+  --text: rgba(255,255,255,.94); --dim: rgba(255,255,255,.56);
+  --border: rgba(255,255,255,.09); --hairline: rgba(255,255,255,.06);
+  --secondary: rgba(255,255,255,.62); --danger: #e06a5f;
+  --mint: #52e6c2; --amber: #d9a44e;
+  --glass-bg: none;
+  --glass-border: rgba(255,255,255,.10);
+  --glass-inset: inset 0 1px 0 rgba(255,255,255,.06);
+  --float-shadow: 0 18px 40px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.40);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+}
+body[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f3f3;
+  --surface: #ffffff; --surface2: #f0f0f0;
+  --text: #1a1a1a; --dim: #5c5c5c;
+  --border: rgba(0,0,0,.10); --hairline: rgba(0,0,0,.07);
+  --secondary: #4a4a4a; --danger: #c0362c;
+  --mint: #0f766e; --amber: #9a6410;
+  --glass-bg: none;
+  --glass-border: rgba(0,0,0,.08);
+  --glass-inset: inset 0 1px 0 rgba(255,255,255,.9);
+  --float-shadow: 0 12px 32px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.08);
+}
+body { background: var(--bg); }
+/* Mica: one flat tone, one grain layer, nothing else. */
+body::before { content: none; }
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: var(--grain); background-size: 160px 160px;
+  opacity: .05; mix-blend-mode: overlay;
+}
+body[data-theme="light"]::after { opacity: .035; mix-blend-mode: multiply; }
+
+/* Acrylic: flat tint + blur, on exactly three surfaces. Cards never blur. */
+.glass, .glass-float, .glass-bar, .primary-card {
+  background: none;
+  backdrop-filter: blur(20px) saturate(120%); -webkit-backdrop-filter: blur(20px) saturate(120%);
+  box-shadow: var(--glass-inset);
+}
+body[data-theme="dark"] .glass-bar { background: rgba(20,23,27,.86); border: 1px solid var(--glass-border); }
+body[data-theme="dark"] .primary-card { background: rgba(22,25,30,.72); border: 1px solid rgba(255,255,255,.10); box-shadow: var(--glass-inset), var(--float-shadow); }
+body[data-theme="dark"] .settings-pop { background: rgba(20,23,27,.94); border: 1px solid rgba(255,255,255,.10); }
+body[data-theme="dark"] .secondary-card { background: #12151a; border: 1px solid var(--hairline); }
+body[data-theme="dark"] .secondary-card:hover { background: #171b21; border-color: rgba(255,255,255,.12); }
+body[data-theme="dark"] .search-box, body[data-theme="dark"] .seg-track, body[data-theme="dark"] .chips { background: #15181d; border: 1px solid var(--hairline); }
+body[data-theme="dark"] .chip { background: transparent; border-color: transparent; color: var(--dim); }
+body[data-theme="dark"] .chip[aria-pressed="true"] { color: #06181e; }
+body[data-theme="dark"] .chips, body[data-theme="dark"] .seg-track { padding: 4px; border-radius: 999px; }
+body[data-theme="dark"] .app-desc, body[data-theme="dark"] .primary-desc { color: rgba(255,255,255,.58); }
+body[data-theme="dark"] .btn-primary { color: #06181e; box-shadow: none; }
+body[data-theme="dark"] .tag-soon { color: var(--mint); background: transparent; border: 1px dashed color-mix(in srgb, var(--mint) 40%, transparent); }
+body[data-theme="light"] .secondary-card { background: #ffffff; border: 1px solid var(--hairline); }
+body[data-theme="light"] .secondary-card:hover { background: #fafafa; }
+body[data-theme="light"] .search-box, body[data-theme="light"] .seg-track, body[data-theme="light"] .chips { background: #ffffff; border: 1px solid var(--border); }
+body[data-theme="light"] .glass-bar { background: rgba(255,255,255,.88); border: 1px solid var(--glass-border); }
+body[data-theme="light"] .primary-card { background: rgba(255,255,255,.86); border: 1px solid var(--glass-border); box-shadow: var(--glass-inset), var(--float-shadow); }
+body[data-theme="light"] .settings-pop { background: #ffffff; border: 1px solid var(--border); }
+
+/* The white sweep that used to make the glass read as glass is gone: with no
+   gradients, the hairline plus the tint does the work. */
+.glass::after, .glass-float::after, .glass-bar::after { background: none; }
+.theme-spread { display: none; }
+
+/* Micro-labels: uppercase tracking is Latin-only. Arabic is never letter-spaced
+   or upper-cased, because both break the script. */
+html[lang="en"] .secondary-meta, html[lang="en"] .bar-count, html[lang="en"] .settings-grid h3,
+html[lang="en"] .section-head { text-transform: uppercase; letter-spacing: .07em; font-size: 11px; font-weight: 600; }
+.num, .bar-count, .primary-name, .secondary-name { font-variant-numeric: tabular-nums; }
+
+/* Footer links are real links and real tap targets. */
+.site-foot .foot-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.site-foot .foot-links a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 10px 12px; margin: -10px -4px; border-radius: 12px;
+  color: var(--dim); transition: color .2s ease, background-color .2s ease;
+}
+.site-foot .foot-links a:hover { color: var(--text); }
+body[data-theme="dark"] .site-foot .foot-links a:hover { background: rgba(255,255,255,.06); }
+body[data-theme="light"] .site-foot .foot-links a:hover { background: rgba(0,0,0,.05); }
+.site-foot .foot-links a:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 70%, transparent); outline-offset: 2px; }
+
+/* No-blur fallback and reduced transparency keep the look deliberate: surfaces
+   go opaque instead of losing their edge. */
+@supports not ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  body[data-theme="dark"] .glass-bar, body[data-theme="dark"] .primary-card { background: #14171b; }
+  body[data-theme="dark"] .settings-pop { background: #14171b; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-float, .glass-bar, .primary-card { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  body[data-theme="dark"] .glass-bar, body[data-theme="dark"] .primary-card, body[data-theme="dark"] .settings-pop { background: #14171b; }
+  body[data-theme="light"] .glass-bar, body[data-theme="light"] .primary-card, body[data-theme="light"] .settings-pop { background: #ffffff; }
+  body::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+/* Kill the remaining decorative gradient sweeps from the first pass. */
+.glass::before, .glass::after, .glass-float::before, .glass-float::after,
+.glass-bar::before, .glass-bar::after { background: none !important; }

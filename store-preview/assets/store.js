@@ -7,6 +7,7 @@
   var DEF = window.__DEFLANG__ || "ar";
   var LK = "store-lang-v1", PK = "store-prefs-v1";
   var ACCENTS = { blue: "#1d4ed8", violet: "#6d28d9", mint: "#0f766e", amber: "#b45309", pink: "#be185d" };
+  var ACCENTS_DARK = { blue: "#22a7d0", violet: "#8b5cf6", mint: "#2dd4bf", amber: "#d9a44e", pink: "#f472b6" };
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   var root = document.documentElement;
 
@@ -49,13 +50,14 @@
   }
 
   /* ---------- appearance ---------- */
-  var prefs = { theme: "light", density: "comfortable", accent: "blue" };
+  var prefs = { theme: "dark", density: "comfortable", accent: "blue" };
   (function () { var p = store(PK); if (p) for (var k in prefs) if (p[k]) prefs[k] = p[k]; })();
   function savePrefs() { store(PK, prefs); }
   function applyPrefs() {
     document.body.dataset.theme = prefs.theme;
     document.body.dataset.density = prefs.density;
-    document.body.style.setProperty("--accent", ACCENTS[prefs.accent] || ACCENTS.blue);
+    var pal = prefs.theme === "dark" ? ACCENTS_DARK : ACCENTS;
+    document.body.style.setProperty("--accent", pal[prefs.accent] || pal.blue);
     setSeg("seg-theme", prefs.theme);
     setSeg("seg-density", prefs.density);
     qa(".swatch").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.key === prefs.accent ? "true" : "false"); });
