@@ -1,0 +1,38 @@
+{
+ "site": {
+  "url": "https://mood-ahmad.github.io/mhmdahmd/",
+  "email": "mhmdahmdofficial@gmail.com",
+  "langs": [
+   "ar",
+   "en"
+  ],
+  "defaultLang": "ar"
+ },
+ "apps": [
+  {
+   "slug": "horus",
+   "featured": true,
+   "status": "published",
+   "name": {
+    "ar": "حورس",
+    "en": "Horus"
+   },
+   "tagline": {
+    "ar": "استرجع انتباهك. تتبّع وقتك، احظر المشتتات، وابقَ مركّزاً على أندرويد.",
+    "en": "Take back your attention. Track your time, block distractions and stay focused on Android."
+   },
+   "category": "focus",
+   "version": "1.4.8",
+   "sizeBytes": 31185837,
+   "sha256": "f7f8e1836274639c235921b5333d920068eae8dfd8735a1ccb8b10aeaf61f70d",
+   "apk": "dl/horus.apk",
+   "icon": "../icon.png",
+   "iconBg": "#475569",
+   "screenshots": [],
+   "changelog": [],
+   "content": "horus",
+   "allVersions": "https://github.com/mood-ahmad/horus-app/releases/tag/debug-latest",
+   "homepage": "app/horus/"
+  }
+ ]
+}
