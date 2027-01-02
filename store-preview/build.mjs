@@ -130,7 +130,8 @@ ${PREVIEW ? `<meta name="robots" content="noindex,nofollow">` : `<link rel="cano
 <script>window.__I18N__=${JSON.stringify(DICT).replace(/</g, "\\u003c")};window.__LANGS__=${JSON.stringify(LANGS)};window.__DEFLANG__=${JSON.stringify(SITE.defaultLang)};</script>
 ${head}
 </head>
-<body data-theme="light" data-density="comfortable">
+<body data-theme="dark" data-density="comfortable">
+<div class="ground" aria-hidden="true"></div>
 ${PREPAINT}
 <button type="button" id="settings-backdrop" class="settings-backdrop" data-k-aria="settings.aria" hidden></button>
 ${body}
