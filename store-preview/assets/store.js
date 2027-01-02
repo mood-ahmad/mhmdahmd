@@ -6,8 +6,8 @@
   var LANGS = window.__LANGS__ || ["ar", "en"];
   var DEF = window.__DEFLANG__ || "ar";
   var LK = "store-lang-v1", PK = "store-prefs-v1";
-  var ACCENTS = { blue: "#1d4ed8", violet: "#6d28d9", mint: "#0f766e", amber: "#b45309", pink: "#be185d" };
-  var ACCENTS_DARK = { blue: "#22a7d0", violet: "#8b5cf6", mint: "#2dd4bf", amber: "#d9a44e", pink: "#f472b6" };
+  var ACCENTS = { blue: "#0b7f9e", mint: "#0f766e", amber: "#9a6410" };
+  var ACCENTS_DARK = { blue: "#22a7d0", mint: "#2dd4bf", amber: "#d9a44e" };
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   var root = document.documentElement;
 
