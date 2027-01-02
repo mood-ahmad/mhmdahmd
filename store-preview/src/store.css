@@ -735,3 +735,27 @@ body[data-theme="light"] .app-hero::before { opacity: .08; mix-blend-mode: multi
    cell keeps its script's alignment. */
 .stat-v, .spec dd { direction: ltr; unicode-bidi: isolate; text-align: left; }
 html[dir="rtl"] .stat-v, html[dir="rtl"] .spec dd { text-align: right; }
+/* ==========================================================================
+   Measured pass against the reel: rail 20.4% of the frame (260 of 1280), the
+   rail is the lightest large surface (+7 luminance over the content), stat
+   cells taller, rows tighter, panel padding 2.2%.
+   ========================================================================== */
+@media (min-width: 900px){
+  .shell { grid-template-columns: 260px minmax(0, 1fr); }
+  .primary-card { padding: 28px; }
+  .stat-cell { padding: 16px 18px 18px; gap: 6px; }
+  .stat-v { font-size: 24px; }
+  .rail-stats dd { font-size: 16px; }
+  .rail-item { padding: 8px; font-size: 13.5px; }
+  .secondary-card { padding: 14px 16px; }
+}
+body[data-theme="dark"] .rail { background: #151a20; }
+body[data-theme="light"] .rail { background: #f7f8f9; }
+/* Alternating row tint, 2-3 luminance apart, the way the reel tracks a row. */
+.feature-card:nth-child(even) { background: rgba(255,255,255,.018); }
+body[data-theme="light"] .feature-card:nth-child(even) { background: rgba(0,0,0,.018); }
+@media (max-width: 899px){
+  .feature-card:nth-child(even) { background: rgba(255,255,255,.018); padding-inline: 18px; margin-inline: -18px; }
+  body[data-theme="light"] .feature-card:nth-child(even) { background: rgba(0,0,0,.018); }
+  .stat-v { font-size: 21px; }
+}
