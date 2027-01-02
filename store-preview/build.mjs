@@ -131,7 +131,6 @@ ${PREVIEW ? `<meta name="robots" content="noindex,nofollow">` : `<link rel="cano
 ${head}
 </head>
 <body data-theme="dark" data-density="comfortable">
-<div class="ground" aria-hidden="true"></div>
 ${PREPAINT}
 <button type="button" id="settings-backdrop" class="settings-backdrop" data-k-aria="settings.aria" hidden></button>
 ${body}
