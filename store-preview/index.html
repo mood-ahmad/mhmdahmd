@@ -25,7 +25,23 @@
 <body data-theme="light" data-density="comfortable">
 <script>(function(){try{var p=JSON.parse(localStorage.getItem("store-prefs-v1")||"{}");var b=document.body;if(p.theme)b.dataset.theme=p.theme;if(p.density)b.dataset.density=p.density;var A={blue:"#1d4ed8",violet:"#6d28d9",mint:"#0f766e",amber:"#b45309",pink:"#be185d"};if(p.accent&&A[p.accent])b.style.setProperty("--accent",A[p.accent]);var s=localStorage.getItem("store-lang-v1");var q=new URLSearchParams(location.search).get("lang");var l=q||JSON.parse(s||'null')||document.documentElement.lang;if(l){document.documentElement.lang=l;document.documentElement.dir=(l==="ar")?"rtl":"ltr";}}catch(e){}})();</script>
 <button type="button" id="settings-backdrop" class="settings-backdrop" data-k-aria="settings.aria" hidden></button>
-<header class="app-bar" id="app-bar" data-collapsed="0">
+<div class="shell">
+  <aside class="rail" aria-label="متجر تطبيقاتي">
+    <p class="rail-name" data-k="store.name">متجر تطبيقاتي</p>
+    <nav class="rail-nav">
+      <a href="app/horus/" class="rail-item"><span class="rail-dot" data-status="published" aria-hidden="true"></span><span data-k="app.horus.name">حورس</span></a>
+      <a href="#grid" class="rail-item"><span class="rail-dot" data-status="soon" aria-hidden="true"></span><span data-k="app.myfiles.name">ملفاتي</span></a>
+      <a href="mailto:mhmdahmdofficial@gmail.com" class="rail-item" data-k="footer.contact">تواصل</a>
+    </nav>
+    <dl class="rail-stats">
+      <div><dt data-k="stat.listed">تطبيقات في المتجر</dt><dd class="num">2</dd></div>
+      <div><dt data-k="stat.published">منشور</dt><dd class="num">1</dd></div>
+      <div><dt data-k="stat.soon">قريباً</dt><dd class="num">1</dd></div>
+      <div><dt data-k="stat.size">الحجم الكلي</dt><dd class="num">29.7 MB</dd></div>
+    </dl>
+  </aside>
+  <div class="content">
+  <header class="app-bar" id="app-bar" data-collapsed="0">
   <div class="bar-clip" aria-hidden="true"><div class="glass glass-bar bar-bg"></div></div>
   <div class="bar-hairline" aria-hidden="true"></div>
   <div class="bar-inner">
@@ -92,22 +108,7 @@
     </div>
   </div>
 </header>
-<div id="spacer" aria-hidden="true"></div>
-<div class="shell">
-  <aside class="rail" aria-label="متجر تطبيقاتي">
-    <p class="rail-name" data-k="store.name">متجر تطبيقاتي</p>
-    <nav class="rail-nav">
-      <a href="app/horus/" class="rail-item"><span class="rail-dot" data-status="published" aria-hidden="true"></span><span data-k="app.horus.name">حورس</span></a>
-      <a href="#grid" class="rail-item"><span class="rail-dot" data-status="soon" aria-hidden="true"></span><span data-k="app.myfiles.name">ملفاتي</span></a>
-      <a href="mailto:mhmdahmdofficial@gmail.com" class="rail-item" data-k="footer.contact">تواصل</a>
-    </nav>
-    <dl class="rail-stats">
-      <div><dt data-k="stat.listed">تطبيقات في المتجر</dt><dd class="num">2</dd></div>
-      <div><dt data-k="stat.published">منشور</dt><dd class="num">1</dd></div>
-      <div><dt data-k="stat.soon">قريباً</dt><dd class="num">1</dd></div>
-      <div><dt data-k="stat.size">الحجم الكلي</dt><dd class="num">29.7 MB</dd></div>
-    </dl>
-  </aside>
+  <div id="spacer" aria-hidden="true"></div>
   <main id="main">
   <section class="stat-row" aria-label="أرقام المتجر">
     <div class="stat-cell"><span class="stat-k" data-k="stat.listed">تطبيقات في المتجر</span><span class="stat-v num">2</span></div>
@@ -165,6 +166,7 @@
     </div>
   </footer>
   </main>
+  </div>
 </div>
 <script src="assets/store.js" defer></script>
 </body>
