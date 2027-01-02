@@ -13,6 +13,8 @@ const strings = read("data/strings.json");
 const SITE = appsData.site;
 const LANGS = SITE.langs;
 const APPS = appsData.apps.filter((a) => a.status === "published");
+/* listed = what the store shows; published = what has an APK and a page */
+const LISTED = appsData.apps.filter((a) => a.status === "published" || a.status === "soon");
 /* --out=store-preview builds the same store one folder down: every link inside the store stays
    relative to the store root, so the folder can be moved to / later without touching a page. */
 const outArg = process.argv.find((a) => a.startsWith("--out="));
@@ -45,15 +47,15 @@ for (const a of APPS) if (a.content && !contents[a.content]) contents[a.content]
 const DICT = {};
 for (const lang of LANGS) {
   const d = Object.assign({}, strings[lang] || {});
-  for (const a of APPS) {
+  for (const a of LISTED) {
     const c = a.content ? contents[a.content][lang] || {} : {};
     for (const k of Object.keys(c)) d[`${a.content}.${k}`] = c[k];
     const catLabel = d["cat." + a.category] || a.category;
     d[`app.${a.slug}.name`] = a.name[lang] || a.name.en;
     d[`app.${a.slug}.tag`] = a.tagline[lang] || a.tagline.en;
-    d[`app.${a.slug}.meta`] = `${catLabel} · ${d["app.version"]} ${a.version}`;
-    d[`app.${a.slug}.size`] = mb(a.sizeBytes);
-    d[`app.${a.slug}.version`] = `${d["app.version"]} ${a.version}`;
+    d[`app.${a.slug}.meta`] = a.version ? `${catLabel} · ${d["app.version"]} ${a.version}` : catLabel;
+    if (a.sizeBytes) d[`app.${a.slug}.size`] = mb(a.sizeBytes);
+    if (a.version) d[`app.${a.slug}.version`] = `${d["app.version"]} ${a.version}`;
   }
   DICT[lang] = d;
 }
@@ -140,11 +142,12 @@ ${body}
 
 /* ---------- store page ---------- */
 function card(a, rel, hero) {
+  const soon = a.status === "soon";
   const href = rel + "app/" + a.slug + "/";
   const icon = `<div class="app-icon ${hero ? "primary-icon" : "secondary-icon"}"><img src="${iconSrc(a, rel)}" alt="" width="${hero ? 76 : 48}" height="${hero ? 76 : 48}" loading="lazy"></div>`;
   const searchAr = [DICT.ar[`app.${a.slug}.name`], DICT.ar[`app.${a.slug}.tag`], DICT.ar["cat." + a.category]].join(" ");
   const searchEn = [DICT.en[`app.${a.slug}.name`], DICT.en[`app.${a.slug}.tag`], DICT.en["cat." + a.category]].join(" ");
-  const attrs = `data-card="${a.slug}" data-cat="${a.category}" data-featured="${a.featured ? 1 : 0}" data-sort="${sortKey(a.version)}" data-search-ar="${esc(searchAr)}" data-search-en="${esc(searchEn)}"${hero ? " data-hero" : ""}`;
+  const attrs = `data-card="${a.slug}" data-cat="${a.category}" data-featured="${a.featured ? 1 : 0}" data-sort="${sortKey(a.version || "0")}"${soon ? " data-soon=\"1\"" : ""} data-search-ar="${esc(searchAr)}" data-search-en="${esc(searchEn)}"${hero ? " data-hero" : ""}`;
   const dl = `<a class="pressable btn-primary ${hero ? "btn-big" : "dl-sm"} card-actions" href="${apkHref(a, rel)}" download>${hero ? ICON_DL : ""}<span data-k="card.download">${txt("card.download")}</span></a>`;
   if (hero) {
     return `<article class="glass primary-card" ${attrs}>
@@ -164,6 +167,19 @@ function card(a, rel, hero) {
       </div>
     </article>`;
   }
+  if (soon) {
+    return `<article class="thin secondary-card" ${attrs}>
+      <div class="secondary-head">
+        ${icon}
+        <div style="min-width:0;flex:1">
+          <div class="name-row"><h3 class="secondary-name" data-k="app.${a.slug}.name">${txt(`app.${a.slug}.name`)}</h3></div>
+          <p class="secondary-meta" data-k="app.${a.slug}.meta">${txt(`app.${a.slug}.meta`)}</p>
+        </div>
+        <span class="tag-soon" data-k="card.soon">${txt("card.soon")}</span>
+      </div>
+      <p class="app-desc" data-k="app.${a.slug}.tag">${txt(`app.${a.slug}.tag`)}</p>
+    </article>`;
+  }
   return `<article class="thin secondary-card" ${attrs}>
     <div class="secondary-head">
       ${icon}
@@ -179,8 +195,8 @@ function card(a, rel, hero) {
 
 function storePage() {
   const heroApp = APPS.find((a) => a.featured) || APPS[0];
-  const rest = APPS.filter((a) => a !== heroApp);
-  const cats = ["all"].concat([...new Set(APPS.map((a) => a.category))]);
+  const rest = LISTED.filter((a) => a !== heroApp);
+  const cats = ["all"].concat([...new Set(LISTED.map((a) => a.category))]);
   const body = `<header class="app-bar" id="app-bar" data-collapsed="0">
   <div class="bar-clip" aria-hidden="true"><div class="glass glass-bar bar-bg"></div></div>
   <div class="bar-hairline" aria-hidden="true"></div>
@@ -194,7 +210,7 @@ function storePage() {
     <div class="bar-collapse" id="bar-large">
       <div class="bar-large-inner">
         <h1 data-k="store.h1">${txt("store.h1")}</h1>
-        <p class="bar-count num" id="published-count" data-n="${APPS.length}"></p>
+        <p class="bar-count num" id="published-count" data-n="${LISTED.length}"></p>
       </div>
     </div>
     <div class="search-box bar-search" id="bar-search">
