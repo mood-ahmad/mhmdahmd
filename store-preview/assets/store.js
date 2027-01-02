@@ -30,8 +30,10 @@
     return v === undefined ? k : v;
   }
   function plural(base, n) {
-    var k = base + (n === 0 ? ".zero" : n === 1 ? ".one" : n === 2 ? ".two" : (lang === "ar" && n >= 3 && n <= 10) ? ".few" : ".many");
-    return t(k).replace("{n}", n);
+    var suf = (n === 0 ? ".zero" : n === 1 ? ".one" : n === 2 ? ".two" : (lang === "ar" && n >= 3 && n <= 10) ? ".few" : ".many");
+    var v = t(base + suf);
+    if (v === base + suf && base !== "count") v = t("count" + suf);
+    return String(v).replace("{n}", n);
   }
   function applyLang(l) {
     lang = LANGS.indexOf(l) === -1 ? DEF : l;
