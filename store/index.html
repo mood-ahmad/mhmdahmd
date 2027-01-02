@@ -577,6 +577,64 @@ new MutationObserver(()=>{t||=requestAnimationFrame(scan)}).observe(document.bod
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
   var TILE = { mint:"#2563eb", amber:"#64748b", violet:"#1d4ed8", blue:"#0284c7", pink:"#334155", coral:"#0f172a" };
   function label(ar){ return LANG === "ar" ? ar : tr(ar); }
+  var SITE = {"ar":{"name":"العربية","title":"حورس: حاجب تطبيقات ومتابعة وقت الشاشة وتركيز لأندرويد","tag":"استرجع انتباهك. تتبّع وقتك، احظر المشتتات، وابقَ مركّزاً على أندرويد.","dl":"حمّل الـ APK","all":"كل الإصدارات","note":"تطبيق أندرويد، دائماً آخر إصدار.","hfeat":"ماذا يفعل حورس","hinst":"طريقة التثبيت","s1":"اضغط حمّل الـ APK.","s2":"إذا طلب أندرويد ذلك، اسمح بالتثبيت من هذا المصدر.","s3":"افتح الملف وثبّته، ثم افتح حورس واتبع خطوات الإعداد.","contact":"تواصل","t0":"تتبع الاستخدام","d0":"اعرف كم من الوقت تستخدم كل تطبيق وموقع، مع رسوم بيانية وجدول زمني لكل تطبيق.","t1":"التركيز","d1":"أوقف تطبيقات تختارها، أو احظر كل شيء ما عدا ما تختاره. مع إحصائيات التركيز.","t2":"الحظر","d2":"احظر التطبيقات بحدود وجداول زمنية، مع الكلمات والمواقع. وأخفِ أجزاء من شاشة التطبيق.","t3":"الفيديوهات القصيرة","d3":"احظر الريلز والشورتس، وعدّ كم فيديو قصير تشاهد. مع ويدجت للريلز.","t4":"عوائق الفتح","d4":"اجعل فتح التطبيق المحظور قراراً مقصوداً: امسح رمز QR أو باركود، أو NFC، أو حل مسألة حسابية.","t5":"أدوات التهدئة","d5":"تدرّج رمادي للتطبيقات التي تختارها، وتنبيهات لطيفة على الشاشة، وعدم الإزعاج التلقائي حسب جدول.","t6":"الحماية من العبث","d6":"تصعّب إزالة حورس. تُفك بكلمة سر، أو بعد مدة، أو بعد فترة انتظار، أو بموافقة عن بُعد. والإعدادات الأضعف تنتظر قبل أن تُطبَّق.","t7":"حماية الخدمة","d7":"حارس يعيد تشغيل خدمة الحظر إذا أوقفها النظام.","t8":"Direct ADB","d8":"يقترن مع Wireless Debugging في الهاتف نفسه بدون كمبيوتر، للصلاحيات والإصلاح.","t9":"وأكثر","d9":"ويدجتس لوقت الشاشة والريلز، وسجل بأسباب الفتح، وواجهة برمجية لتطبيقات أخرى.","hh":"طريقة استخدام حورس","ht0":"أول تشغيل","hs0_0":"ثبّت حورس وافتحه.","hs0_1":"امنح الأذونات التي يطلبها: إمكانية الوصول، والظهور فوق التطبيقات، والإشعارات.","hs0_2":"إذا منع أندرويد إمكانية الوصول لتطبيق مثبّت من خارج المتجر، افتح الشرح الذي يعرضه حورس واسمح بـ«الإعدادات المقيّدة».","ht1":"Direct ADB","hs1_0":"افتح تبويب المعلومات واضغط على Direct Access.","hs1_1":"اضغط بدء الاقتران التلقائي. يشغّل حورس Wireless Debugging لك. إذا طلب أندرويد، فعّله من خيارات المطور ثم ارجع إلى حورس.","hs1_2":"إذا فشل الاقتران التلقائي، استخدم الاقتران اليدوي وأدخل الرمز المكوّن من 6 أرقام.","hs1_3":"عندما تصبح الحالة «متصل» فقد انتهيت. استخدم إعادة الاتصال إذا انقطع.","ht2":"الاستخدام","hs2_0":"افتح تبويب الاستخدام.","hs2_1":"تبدأ إحصاءاتك من لحظة تثبيت حورس.","hs2_2":"راجع الرسوم اليومية والأسبوعية والجدول الزمني للاستخدام.","hs2_3":"أضف ويدجت وقت الشاشة إلى شاشتك الرئيسية إذا أردت الإحصاءات هناك.","ht3":"التركيز","hs3_0":"افتح تبويب التركيز واختر المدة.","hs3_1":"أنشئ مجموعة تركيز: اختر التطبيقات (احظر المحددة، أو احظر الكل ما عدا المحددة)، ومعها مواقع أو كلمات إن أردت.","hs3_2":"ابدأ الجلسة. فعّل مؤقت بومودورو لجولات تركيز بينها استراحات.","hs3_3":"أنهِ الجلسة عند الانتهاء، ثم راجع إحصاءات التركيز: الجلسات والوقت الكلي والتتابع.","ht4":"الحظر","hs4_0":"افتح تبويب المخففات، ثم حدود التركيز.","hs4_1":"التطبيقات: أنشئ مجموعة تطبيقات، وسمّها، واختر التطبيقات، وحدد الحدود والفترة الزمنية.","hs4_2":"اضبط ما يظهر عند تفعيل الحظر في إعدادات شاشة التحذير.","hs4_3":"الكلمات والمواقع: أنشئ مجموعة كلمات. الفيديوهات القصيرة تحظر تغذيات الريلز والشورتس.","ht5":"تنبيهات واعية","hs5_0":"في المخففات، افتح التنبيهات الواعية.","hs5_1":"فلتر التدرج الرمادي: أنشئ مجموعة تطبيقات. في أول مرة امنح الإذن لمرة واحدة عبر Direct ADB.","hs5_2":"التنبيهات اللطيفة وعداد الفيديوهات القصيرة يعرضان إشارات على الشاشة. اسحب العداد إلى المكان الذي تريده.","hs5_3":"عدم الإزعاج التلقائي: أنشئ مجموعة واسمح بالوصول إلى «عدم الإزعاج» عندما يطلب حورس.","ht6":"إبقاء حورس شغالاً","hs6_0":"بعض الهواتف توقف التطبيقات في الخلفية. إذا توقفت حواجز حورس يرسل لك إشعاراً.","hs6_1":"اضغط عليه لفتح شاشة إبقاء حورس شغالاً.","hs6_2":"اسمح بحرية البطارية والتشغيل التلقائي، وجهّز Direct ADB ليعيد حورس تشغيل حواجزه (إصلاح الآن).","ht7":"الحماية من العبث","hs7_0":"افتح المخففات، ثم متقدم، ثم الحماية من العبث.","hs7_1":"فعّل الحماية واختر طريقة إيقافها: بكلمة سر، أو بعد عدد أيام محدد، أو بعد انتظار يوم واحد.","hs7_2":"اسمح بإذن مسؤول الجهاز عندما يطلب حورس.","hs7_3":"تأخير تغيير الإعدادات (في متقدم أيضاً): التغييرات الأضعف تنتظر قبل أن تُطبَّق، والأشد تُطبَّق فوراً.","hs7_4":"هذا يجعل الحذف أصعب، لكنه لا يجعله مستحيلاً.","nav0":"المميزات","nav1":"التثبيت","nav2":"الأدلة","nav3":"الأسئلة الشائعة","nav4":"تواصل","free":"مجاني بالكامل","mdesc":"حورس تطبيق أندرويد مجاني بالكامل لمتابعة وقت الشاشة وحظر التطبيقات والمواقع والريلز المشتتة وضبط جلسات التركيز وجعل الحظر صعب التجاوز. حمّل ملف APK.","faqh":"الأسئلة الشائعة","fq0":"هل حورس مجاني؟","fa0":"نعم، حورس مجاني بالكامل.","fq1":"على أي أجهزة يعمل؟","fa1":"حورس تطبيق أندرويد.","fq2":"لماذا يطلب حورس إذن إمكانية الوصول؟","fa2":"ليعرف متى تفتح تطبيقًا محظورًا ويعرض شاشة الحظر. ويُستخدم أيضًا لحساب وقت الشاشة وعدد الريلز التي تتصفحها.","fq3":"هل أستطيع إيقاف حورس في يوم سيئ؟","fa3":"حماية العبث تجعل ذلك أصعب عن قصد. أنت تختار طريقة رفعها: بكلمة مرور، أو بعد وقت محدد، أو بعد فترة انتظار."},"en":{"name":"English","title":"Horus: App Blocker, Screen Time Tracker and Focus App for Android","tag":"Take back your attention. Track your time, block distractions and stay focused on Android.","dl":"Download APK","all":"All versions","note":"Android app, always the latest build.","hfeat":"What Horus does","hinst":"How to install","s1":"Tap Download APK.","s2":"If Android asks, allow installing from this source.","s3":"Open the file and install, then open Horus and follow the setup.","contact":"Contact","t0":"Usage tracking","d0":"See how long you use each app and website, with charts and a timeline per app.","t1":"Focus","d1":"Mute chosen apps, or block everything except the ones you pick. Includes focus stats.","t2":"Blocking","d2":"Block apps with limits and schedules, plus keywords and websites. Hide parts of an app's screen.","t3":"Short-form videos","d3":"Block Reels and Shorts style feeds, and count how many you watch. Includes a Reels widget.","t4":"Unlock friction","d4":"Make opening a blocked app a deliberate choice: scan a QR code or barcode, tap NFC, or solve a math challenge.","t5":"Reducers","d5":"Grayscale for the apps you choose, gentle on-screen prompts, and Auto Do Not Disturb on a schedule.","t6":"Tamper protection","d6":"Makes Horus harder to remove. Lift it with a password, after a set time, after a cooldown, or with a remote approval. Weaker settings wait before they apply.","t7":"Service protection","d7":"A watchdog can turn the blocking service back on if the system switches it off.","t8":"Direct ADB","d8":"Pairs with Wireless Debugging on the phone itself, no computer needed, for permissions and repair.","t9":"And more","d9":"Screentime and Reels widgets, a log of your unlock reasons, and an API for other apps.","hh":"How to use Horus","ht0":"First launch","hs0_0":"Install Horus and open it.","hs0_1":"Grant the permissions Horus asks for: accessibility, screen overlay and notifications.","hs0_2":"If Android blocks accessibility for an app installed outside the store, open the tutorial Horus shows and allow Restricted settings.","ht1":"Direct ADB","hs1_0":"Open the Info tab and tap Direct Access.","hs1_1":"Tap Start automatic pairing. Horus turns on Wireless Debugging for you. If Android asks, enable it in Developer options and come back to Horus.","hs1_2":"If automatic pairing fails, use manual pairing and enter the 6-digit code.","hs1_3":"When the status says Connected, you are done. Use Reconnect if it drops.","ht2":"Usage","hs2_0":"Open the Usage tab.","hs2_1":"Your stats start from the moment you installed Horus.","hs2_2":"Check the daily and weekly charts and the usage timeline.","hs2_3":"Add the Screentime widget to your home screen if you want stats there.","ht3":"Focus","hs3_0":"Open the Focus tab and choose a duration.","hs3_1":"Create a Focus Group: pick apps (block the selected ones, or block all except the selected ones), plus websites or keywords if you want.","hs3_2":"Start the session. Turn on the Pomodoro timer for focus rounds with breaks.","hs3_3":"End the session when you finish, then check Focus Stats: sessions, total time and streak.","ht4":"Blocking","hs4_0":"Open the Reducers tab, then Focus Boundaries.","hs4_1":"Apps: create an app group, name it, pick the apps and set limits and a time range.","hs4_2":"Set what appears when a block triggers in the warning screen settings.","hs4_3":"Keywords And Websites: create a keyword group. Short-Form Video blocks Reels and Shorts style feeds.","ht5":"Mindful nudges","hs5_0":"In Reducers, open Mindful Nudges.","hs5_1":"Grayscale Filter: create a group of apps. The first time, grant the one-time permission with Direct ADB.","hs5_2":"Gentle Prompts and the Short-Form Video Counter show cues on screen. Drag the counter where you want it.","hs5_3":"Auto DND: create a group and allow Do Not Disturb access when Horus asks.","ht6":"Keep Horus running","hs6_0":"Some phones stop background apps. If the Horus blockers stop, Horus sends you a notification.","hs6_1":"Tap it to open Keep Horus running.","hs6_2":"Allow battery freedom and auto start, and set up Direct ADB so Horus can restart its blockers (Repair now).","ht7":"Tamper protection","hs7_0":"Open Reducers, then Advanced, then Tamper protection.","hs7_1":"Turn on protection and choose how it turns off: with a password, after a set number of days, or after a one day wait.","hs7_2":"Allow the device admin permission when Horus asks.","hs7_3":"Settings change delay (also in Advanced): weaker changes wait before they apply, stricter ones apply right away.","hs7_4":"This makes uninstalling harder. It does not make it impossible.","nav0":"Features","nav1":"Install","nav2":"Guides","nav3":"FAQ","nav4":"Contact","free":"Completely free","mdesc":"Horus is a completely free Android app to track screen time, block distracting apps, websites and Reels, set focus sessions and make blocks hard to bypass. Download the APK.","faqh":"Frequently asked questions","fq0":"Is Horus free?","fa0":"Yes. Horus is completely free.","fq1":"Which devices does it run on?","fa1":"Horus is an Android app.","fq2":"Why does Horus ask for the Accessibility permission?","fa2":"To notice when you open a blocked app and show the blocker screen. It is also used to count your screen time and how many Reels you scroll.","fq3":"Can I turn Horus off on a bad day?","fa3":"Tamper protection makes that harder on purpose. You choose how it can be lifted: with a password, after a set time, or after a cooldown."}};
+  function S(k){ var d = SITE[LANG] || SITE.ar; return (d && d[k] != null) ? d[k] : ((SITE.en && SITE.en[k]) || k); }
+  function secBlock(label, inner){
+    return '<section style="margin-top:22px"><p style="margin:0 0 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">' + esc(label) + '</p>' + inner + '</section>';
+  }
+  function guideBlock(i){
+    var title = S("ht" + i);
+    var steps = [];
+    for (var k = 0; k < 8; k++) {
+      var key = "hs" + i + "_" + k;
+      var v = S(key);
+      if (v === key) break;
+      steps.push('<li style="margin:6px 0 0">' + esc(v) + '</li>');
+    }
+    return '<div style="margin-top:14px"><p style="margin:0;font-weight:600;font-size:14px">' + esc((i + 1) + " \u00b7 " + title) + '</p>' +
+      '<ol style="margin:4px 0 0;padding-inline-start:20px;color:var(--dim);font-size:13px;line-height:1.7">' + steps.join("") + '</ol></div>';
+  }
+  function featureBlock(i){
+    var num = ("0" + (i + 1)).slice(-2);
+    return '<div style="border:1px solid var(--border);border-radius:14px;padding:12px 14px">' +
+      '<p style="margin:0;font-size:11px;letter-spacing:.08em;color:var(--dim)">' + num + '</p>' +
+      '<p style="margin:4px 0 0;font-weight:600;font-size:14px">' + esc(S("t" + i)) + '</p>' +
+      '<p style="margin:6px 0 0;font-size:13px;line-height:1.65;color:var(--dim)">' + esc(S("d" + i)) + '</p></div>';
+  }
+  function horusBody(a){
+    var feats = [];
+    for (var i = 0; i < 10; i++) feats.push(featureBlock(i));
+    var install = [1,2,3].map(function(n){
+      return '<div style="display:flex;gap:10px;margin-top:10px"><span style="flex:0 0 auto;height:22px;min-width:22px;border-radius:999px;border:1px solid var(--border);display:grid;place-items:center;font-size:11px;color:var(--dim)">' + n + '</span><p style="margin:0;font-size:13px;line-height:1.65">' + esc(S("s" + n)) + '</p></div>';
+    }).join("");
+    var guides = "";
+    for (var g = 0; g < 8; g++) guides += guideBlock(g);
+    var faq = [0,1,2,3].map(function(i){
+      return '<div style="margin-top:12px"><p style="margin:0;font-weight:600;font-size:14px">' + esc(S("fq" + i)) + '</p><p style="margin:4px 0 0;font-size:13px;line-height:1.7;color:var(--dim)">' + esc(S("fa" + i)) + '</p></div>';
+    }).join("");
+    var sha = "f7f8e1836274639c235921b5333d920068eae8dfd8735a1ccb8b10aeaf61f70d";
+    var ver = '<div style="margin-top:12px;padding-top:14px;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">' +
+      '<div><p style="margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">' + esc(label("الإصدار")) + '</p><p style="margin:0;font-weight:600;font-size:15px">' + esc(a.version) + '</p></div>' +
+      '<div><p style="margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">' + esc(label("الحجم")) + '</p><p style="margin:0;font-weight:600;font-size:15px">' + esc(a.size || "—") + '</p></div>' +
+      '<div><p style="margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">' + esc(label("التصنيف")) + '</p><p style="margin:0;font-weight:600;font-size:15px">' + esc(LANG === "ar" ? a.category : tr(a.category)) + '</p></div>' +
+      '</div>' +
+      '<p style="margin:10px 0 0;font-size:11px;color:var(--dim);direction:ltr;text-align:start;word-break:break-all;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">SHA-256: ' + sha + '</p>';
+    return secBlock(S("nav0"), '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">' + feats.join("") + '</div>')
+      + secBlock(S("nav1"), install)
+      + secBlock(S("nav2"), guides)
+      + secBlock(S("nav3"), faq)
+      + secBlock(label("تفاصيل"), ver)
+      + secBlock(S("nav4"), '<a href="mailto:mhmdahmdofficial@gmail.com" class="pressable thin" style="display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 16px;font-size:13px;text-decoration:none;color:var(--text)">mhmdahmdofficial@gmail.com</a>');
+  }
+  function filesBody(a){
+    var ver = '<div style="margin-top:12px;padding-top:14px;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">' +
+      '<div><p style="margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">' + esc(label("الإصدار")) + '</p><p style="margin:0;font-weight:600;font-size:15px">' + esc(a.version) + '</p></div>' +
+      '<div><p style="margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">' + esc(label("الحجم")) + '</p><p style="margin:0;font-weight:600;font-size:15px">' + esc(a.size || "—") + '</p></div>' +
+      '<div><p style="margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">' + esc(label("التصنيف")) + '</p><p style="margin:0;font-weight:600;font-size:15px">' + esc(LANG === "ar" ? a.category : tr(a.category)) + '</p></div>' +
+      '</div>';
+    return secBlock(label("تفاصيل"), ver)
+      + secBlock(label("الحالة"), '<p style="margin:0;font-size:13px;line-height:1.7;color:var(--dim)">' + esc(label("قريبًا")) + '</p>');
+  }
   function renderModal(){
     var host = document.getElementById("dtl-host");
     if (!host) return;
@@ -584,38 +642,39 @@ new MutationObserver(()=>{t||=requestAnimationFrame(scan)}).observe(document.bod
     if (!a) { host.innerHTML = ""; host.style.display = "none"; return; }
     host.style.display = "grid";
     var soon = a.status === "draft" || a.soon === true || !a.downloadUrl;
-    var meta = [
-      [label("الإصدار"), a.version || "—"],
-      [label("الحجم"), a.size || "—"],
-      [label("التصنيف"), a.category ? (LANG === "ar" ? a.category : tr(a.category)) : "—"]
-    ].map(function(p){
-      return '<div><p style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 4px">' + esc(p[0]) + '</p><p style="margin:0;font-weight:600;font-size:15px"><bdi dir="auto">' + esc(p[1]) + '</bdi></p></div>';
-    }).join("");
+    var isHorus = /حورس|Horus/i.test(a.name || "");
     var badge = soon
       ? '<span class="chip" style="border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;border-color:rgba(217,164,78,.6);color:#e8b667">' + esc(label("قريبًا")) + '</span>'
       : '<span class="chip" style="border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700">' + esc(label("منشور")) + '</span>';
-    var action = soon
+    var dlBtn = soon
       ? '<span class="chip" style="border-radius:999px;padding:10px 22px;font-size:13px;font-weight:700;color:var(--dim)">' + esc(label("لا يوجد تحميل بعد")) + '</span>'
       : '<a href="' + esc(a.downloadUrl) + '" download class="pressable btn-primary inline-flex items-center gap-2" style="border-radius:999px;padding:11px 26px;font-weight:700;font-size:14px;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5"></path><path d="M4 19h16"></path></svg>' + esc(label("تحميل")) + '</a>';
-    var initial = ((LANG === "ar" ? (a.name || "") : tr(a.name || "")) || "").trim().charAt(0);
     var bg = TILE[a.color] || TILE.mint;
+    var icon = iconFor(a.name);
+    var title = LANG === "ar" ? (a.name || "") : tr(a.name || "");
     host.innerHTML =
-      '<div data-dtl-backdrop style="position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(2,8,16,.72);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)">' +
-        '<div class="glass" role="dialog" aria-modal="true" style="position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;border-radius:20px;padding:24px">' +
-          '<button type="button" data-dtl-close aria-label="' + esc(label("إغلاق")) + '" class="pressable thin" style="position:absolute;inset-inline-end:12px;top:12px;height:34px;width:34px;border-radius:999px;display:grid;place-items:center;color:var(--dim)">' +
-            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>' +
-          '<div style="display:flex;align-items:center;gap:16px">' +
-            '<div aria-hidden="true" style="height:64px;width:64px;flex:0 0 auto;border-radius:16px;display:grid;place-items:center;font-size:28px;font-weight:700;color:#fff;overflow:hidden;background:' + bg + '">' + (iconFor(a.name) ? '<img alt="" src="' + iconFor(a.name) + '" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit">' : esc(initial)) + '</div>' +
-            '<div style="min-width:0">' +
+      '<div data-dtl-backdrop class="fixed inset-0" style="z-index:90;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.267);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)">' +
+        '<div class="glass" role="dialog" aria-modal="true" data-dtl-panel style="position:relative;width:100%;max-width:880px;max-height:92vh;overflow:auto;border-radius:24px;padding:0">' +
+          '<div style="position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:16px 18px;border-bottom:1px solid var(--border);background:var(--tintc);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)">' +
+            '<div aria-hidden="true" style="height:52px;width:52px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:' + bg + '">' + (icon ? '<img alt="" src="' + icon + '" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit">' : esc((title || "").charAt(0))) + '</div>' +
+            '<div style="min-width:0;flex:1">' +
               '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">' +
-                '<h2 style="margin:0;font-size:20px;font-weight:700">' + esc(LANG === "ar" ? a.name : tr(a.name)) + '</h2>' + badge +
+                '<h2 style="margin:0;font-size:19px;font-weight:700">' + esc(title) + '</h2>' + badge +
               '</div>' +
-              '<p style="margin:2px 0 0;font-size:13px;color:var(--dim)">' + esc(LANG === "ar" ? a.category : tr(a.category)) + ' · ' + esc(label("الإصدار")) + ' ' + esc(a.version) + '</p>' +
+              '<p style="margin:2px 0 0;font-size:12px;color:var(--dim)">' + esc(LANG === "ar" ? a.category : tr(a.category)) + ' \u00b7 ' + esc(label("الإصدار")) + ' ' + esc(a.version) + '</p>' +
             '</div>' +
+            '<button type="button" data-dtl-close aria-label="' + esc(label("إغلاق")) + '" class="pressable thin" style="flex:0 0 auto;height:36px;width:36px;border-radius:999px;display:grid;place-items:center;color:var(--dim)">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>' +
           '</div>' +
-          '<p style="margin:16px 0 0;line-height:1.7;font-size:14px;color:var(--text)">' + esc(LANG === "ar" ? a.description : tr(a.description)) + '</p>' +
-          '<div style="margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">' + meta + '</div>' +
-          '<div style="margin-top:20px;display:flex;justify-content:flex-start">' + action + '</div>' +
+          '<div style="padding:18px">' +
+            '<p style="margin:0;font-size:14px;line-height:1.75">' + esc(LANG === "ar" ? (isHorus ? S("mdesc") : a.description) : (isHorus ? S("mdesc") : a.description)) + '</p>' +
+            '<div style="margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px">' +
+              '<span class="chip" style="border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600">Android</span>' +
+              '<span class="chip" style="border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600">' + esc(soon ? label("قريبًا") : S("free")) + '</span>' +
+              dlBtn +
+            '</div>' +
+            (isHorus ? horusBody(a) : filesBody(a)) +
+          '</div>' +
         '</div>' +
       '</div>';
     var bd = host.querySelector("[data-dtl-backdrop]");
@@ -630,7 +689,7 @@ new MutationObserver(()=>{t||=requestAnimationFrame(scan)}).observe(document.bod
       host = document.createElement("div");
       host.id = "dtl-host";
       host.style.cssText = "position:fixed;inset:0;z-index:90;display:none";
-      document.body.appendChild(host);
+      (rootEl() || document.body).appendChild(host);
     }
     renderModal();
   }
