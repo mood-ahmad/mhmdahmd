@@ -544,3 +544,15 @@ body[data-theme="light"] .site-foot .foot-links a:hover { background: rgba(0,0,0
 .feature-card h3 { margin-top: 0; font-size: 15px; font-weight: 650; }
 .feature-card p { margin-top: 4px; grid-column: 2; font-size: 14px; line-height: 1.6; color: var(--dim); }
 body[data-theme="dark"] .feature-card { background: none; border-bottom-color: var(--hairline); }
+/* Bar must fully occlude what scrolls under it: near-opaque tint, blur, hairline. */
+body[data-theme="dark"] .glass-bar { background: rgba(20,23,27,.97); border-bottom: 1px solid var(--glass-border); }
+body[data-theme="light"] .glass-bar { background: rgba(255,255,255,.97); border-bottom: 1px solid var(--glass-border); }
+.bar-hairline { background: var(--hairline); }
+/* The bar sits above everything and is opaque enough that nothing reads through
+   it: no translucent header on a long page. */
+.app-bar { z-index: 80; }
+body[data-theme="dark"] .bar-bg, body[data-theme="dark"] .glass-bar { background: #14171b; }
+body[data-theme="light"] .bar-bg, body[data-theme="light"] .glass-bar { background: #ffffff; }
+.bar-bg { backdrop-filter: blur(20px) saturate(120%); -webkit-backdrop-filter: blur(20px) saturate(120%); }
+/* main must not create a stacking context that outranks the fixed bar. */
+main { z-index: auto; }
